@@ -54,6 +54,17 @@ Si detectas cualquier texto sin traducir o un error de traducción, puedes avisa
 
 Se corrigió el lector de escenas para que interprete la propiedad `scenes` que utiliza la configuración de los mapas. Antes esperaba una propiedad llamada `actions`, por lo que podía dejar vacía la secuencia del tutorial y de las escenas automáticas.
 
+## 📡 Combate LAN por turnos
+
+Desde el menú principal, abre **COMBATE LAN** para jugar un duelo entre dos dispositivos conectados a la misma red Wi-Fi o al punto de acceso de uno de ellos.
+
+1. En el primer dispositivo, pulsa **CREAR PARTIDA**.
+2. Comparte la IP que aparece en pantalla con el segundo jugador.
+3. En el segundo dispositivo, escribe esa IP y pulsa **UNIRSE**.
+4. Cuando estén conectados, los jugadores alternan turnos y pueden **ATACAR** o **DEFENDER**.
+
+La conexión usa TCP en el puerto **47821**. Ambos dispositivos deben estar en la misma red y esta debe permitir la comunicación entre equipos. Esta primera versión LAN es un duelo funcional básico de prueba; todavía no sincroniza equipos reales de Guardianes, habilidades, objetos ni estadísticas de la aventura.
+
 ## 🧰 Compilar desde el código fuente
 
 Requisitos: JDK 11 y Android SDK.
