@@ -23,7 +23,7 @@ import ktx.style.get
  * Inventory Screen, holds Team view, Ability Board, Item View, Encyclopedia
  * Copyright Georg Eckert
  */
-class InventoryScreen(team: Team, inventory: Inventory) : Screen, MainToolBar.Callbacks
+class InventoryScreen(team: Team, inventory: Inventory, private val onSave: () -> Unit = {}) : Screen, MainToolBar.Callbacks
 {
     // --------------------------------------------------------------------------------------------- PROPERTIES
     companion object { private const val BG_TILE = "bg-pattern-3" }
@@ -31,6 +31,7 @@ class InventoryScreen(team: Team, inventory: Inventory) : Screen, MainToolBar.Ca
     private val stage: Stage
     private val skin : Skin = Services.UI().inventorySkin
     private val views: ArrayMap<String, AInventorySubMenu> = ArrayMap()
+    private var autoSaveTimer = 0f
 
 
     // --------------------------------------------------------------------------------------------- CONSTRUCTORS
@@ -77,6 +78,11 @@ class InventoryScreen(team: Team, inventory: Inventory) : Screen, MainToolBar.Ca
 
     override fun render(delta: Float)
     {
+        autoSaveTimer += delta
+        if (autoSaveTimer >= 8f) {
+            onSave()
+            autoSaveTimer = 0f
+        }
         Gdx.gl.glClearColor(.1f, .1f, .1f, 1f)
         Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA)
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
@@ -92,7 +98,7 @@ class InventoryScreen(team: Team, inventory: Inventory) : Screen, MainToolBar.Ca
 
     override fun pause()
     {
-        // TODO
+        onSave()
     }
 
     override fun resume()
@@ -102,11 +108,12 @@ class InventoryScreen(team: Team, inventory: Inventory) : Screen, MainToolBar.Ca
 
     override fun hide()
     {
-        // TODO
+        onSave()
     }
 
     override fun dispose()
     {
+        onSave()
         stage.dispose()
     }
 
