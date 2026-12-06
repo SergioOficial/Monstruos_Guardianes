@@ -9,6 +9,8 @@ object SaveGameComponent : LimbusBehaviour()
     var gameState: GameState? = null
     private val checkPoints = mutableSetOf<Int>()
 
+    fun resetCheckPoints() { checkPoints.clear() }
+
     fun enableCheckPoint(checkPointID: Int) {
         checkPoints.add(checkPointID)
         SaveGameManager.setCheckpoint(checkPointID, true)
