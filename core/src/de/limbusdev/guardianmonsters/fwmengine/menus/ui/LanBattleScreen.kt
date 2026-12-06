@@ -49,6 +49,7 @@ class LanBattleScreen : Screen {
     private var enemyHp = 100
     private var turn = 1
     private var defending = false
+    private var enemyDefending = false
     private var gameStarted = false
 
     init {
@@ -203,8 +204,8 @@ class LanBattleScreen : Screen {
         val myTurn = if (isHost) turn == 1 else turn == 2
         if (!myTurn) return
         if (action == "ATTACK") {
-            enemyHp = (enemyHp - if (defending) 8 else 15).coerceAtLeast(0)
-            defending = false
+            enemyHp = (enemyHp - if (enemyDefending) 8 else 15).coerceAtLeast(0)
+            enemyDefending = false
             turn = if (isHost) 2 else 1
             if (isHost) sendState() else writer?.println("ATTACK")
         } else {
@@ -219,7 +220,7 @@ class LanBattleScreen : Screen {
     private fun receiveAction(action: String) {
         if (!isHost || turn != 2 || myHp <= 0 || enemyHp <= 0) return
         if (action == "ATTACK") myHp = (myHp - if (defending) 8 else 15).coerceAtLeast(0)
-        if (action == "DEFEND") defending = true
+        if (action == "DEFEND") enemyDefending = true
         if (action == "ATTACK") defending = false
         turn = 1
         sendState()
