@@ -165,6 +165,12 @@ class MainMenuScreen : Screen
             guideDialog.show(stage)
         }
         tableButtons.add(buttonGuide).size(112f, 32f).spaceBottom(2f)
+        val buttonLan = TextButton("COMBATE LAN", skin, "button-96x32")
+        buttonLan.replaceOnButtonClick {
+            Services.ScreenManager().pushScreen(LanBattleScreen())
+        }
+        tableButtons.add(buttonLan).size(112f, 32f).spaceBottom(2f)
+
 
         val buttonWhatsApp = TextButton("REPORTAR ERROR", skin, "button-96x32")
         buttonWhatsApp.replaceOnButtonClick {
