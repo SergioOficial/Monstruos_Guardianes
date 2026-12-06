@@ -125,7 +125,7 @@ class MainMenuScreen : Screen
         tableButtons.setSize(112f, Constant.HEIGHTf)
         tableButtons.setPosition(4f, Constant.HEIGHTf - 4, Align.topLeft)
 
-        if (SaveGameManager.doesGameSaveExist()) {
+        if (SaveGameManager.hasAnySlotSave()) {
             tableButtons.add(buttonContinue).size(112f, 32f).spaceBottom(2f)
             tableButtons.row()
         }
