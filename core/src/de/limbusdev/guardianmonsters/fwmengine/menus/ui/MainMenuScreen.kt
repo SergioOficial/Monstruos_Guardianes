@@ -159,7 +159,15 @@ class MainMenuScreen : Screen
             guideScroll.setScrollingDisabled(true, false)
 
             val guideDialog = Dialog("GUÍA DE MONSTRUOS GUARDIANES", skin)
-            guideDialog.getContentTable().add(guideScroll).width(350f).height(166f).pad(8f)
+            guideDialog.getContentTable().add(guideScroll).width(350f).height(150f).pad(8f)
+            val htmlGuideButton = TextButton("ABRIR GUÍA HTML", skin)
+            htmlGuideButton.addListener(object : com.badlogic.gdx.scenes.scene2d.utils.ClickListener() {
+                override fun clicked(event: com.badlogic.gdx.scenes.scene2d.InputEvent?, x: Float, y: Float) {
+                    Gdx.net.openURI("https://htmlpreview.github.io/?https://raw.githubusercontent.com/SergioOficial/Monstruos_Guardianes/main/docs/tutorial.html")
+                }
+            })
+            guideDialog.getContentTable().row()
+            guideDialog.getContentTable().add(htmlGuideButton).width(180f).height(30f).padBottom(6f)
             guideDialog.button("¡ENTENDIDO!")
             guideDialog.setSize(380f, 236f)
             guideDialog.setPosition(Constant.WIDTHf / 2f, Constant.HEIGHTf / 2f, Align.center)
