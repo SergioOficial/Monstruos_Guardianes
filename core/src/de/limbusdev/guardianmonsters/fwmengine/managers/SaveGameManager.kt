@@ -52,8 +52,10 @@ class SaveGameManager {
             activeSlot = slot
             prefs().putInteger("activeSlot", slot).flush()
             SaveGameComponent.resetCheckPoints()
+            // Do not deserialize a save merely because the player is browsing slots.
+            // Load it only when Story/LAN actually needs it. This avoids triggering
+            // asset/save initialization while the character-selection screen is opening.
             gameState = null
-            getCurrentGameState()
         }
 
         fun hasSlotSave(slot: Int): Boolean {
@@ -146,8 +148,17 @@ class SaveGameManager {
                     }
                 } catch (e: Exception) {
                     e.printStackTrace()
+                    // Preserve the original save before recovering. Never destroy the
+                    // only copy of a player's progress when a newer build cannot read it.
+                    runCatching {
+                        val original = Gdx.files.local(savePath())
+                        if (original.exists()) {
+                            val backup = Gdx.files.local(savePath() + ".backup")
+                            if (!backup.exists()) original.copyTo(backup)
+                        }
+                    }
                     gameState = createFreshState()
-                    persistState()
+                    // Do not overwrite the unreadable original save automatically.
                 }
             } else {
                 gameState = createFreshState()
