@@ -31,6 +31,7 @@ import de.limbusdev.guardianmonsters.fwmengine.world.ecs.World
 class WorldScreen(mapID: Int, startPosID: Int, fromSave: Boolean) : Screen
 {
     // --------------------------------------------------------------------------------------------- PROPERTIES
+    private var autoSaveTimer = 0f
     private lateinit var viewport   : Viewport
     private lateinit var batch      : SpriteBatch
     private lateinit var font       : BitmapFont
@@ -74,6 +75,11 @@ class WorldScreen(mapID: Int, startPosID: Int, fromSave: Boolean) : Screen
     /** Called when the screen should render itself. */
     override fun render(delta: Float)
     {
+        autoSaveTimer += delta
+        if (autoSaveTimer >= 8f) {
+            SaveGameManager.saveActiveGame()
+            autoSaveTimer = 0f
+        }
         // Clear screen
         Gdx.gl.glClearColor(0f, 0f, 0f, 1f)
         Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA)
@@ -105,7 +111,7 @@ class WorldScreen(mapID: Int, startPosID: Int, fromSave: Boolean) : Screen
     /** @see ApplicationListener.pause */
     override fun pause()
     {
-        // TODO
+        SaveGameManager.saveActiveGame()
     }
 
     /** @see ApplicationListener.resume */
@@ -114,12 +120,18 @@ class WorldScreen(mapID: Int, startPosID: Int, fromSave: Boolean) : Screen
     /** Called when this screen is no longer the current screen for a [Game]. */
     override fun hide()
     {
+        if (SaveGameManager.activeMap() == gameAreaComponent.areaID) {
+            SaveGameManager.saveActiveGame()
+        }
         CoreSL.ecs.hud.hide()
     }
 
     /** Called when this screen should release all resources. */
     override fun dispose()
     {
+        if (SaveGameManager.activeMap() == gameAreaComponent.areaID) {
+            SaveGameManager.saveActiveGame()
+        }
         batch.dispose()
         font.dispose()
     }
