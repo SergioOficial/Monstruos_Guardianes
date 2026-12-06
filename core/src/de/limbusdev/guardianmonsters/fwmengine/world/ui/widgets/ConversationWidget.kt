@@ -14,68 +14,131 @@ import de.limbusdev.guardianmonsters.ui.Constant
 import ktx.actors.txt
 import ktx.style.get
 
+/**
+ * Dialogue panel sized for the 428x240 world HUD.
+ *
+ * Long dialogue lines are split into readable pages so neither the text nor
+ * the speaker name can escape the parchment panel or the screen.
+ */
 class ConversationWidget(skin: Skin = Services.UI().defaultSkin) : Group()
 {
-    private val conversationTextLabel  : Label
-    private val conversationTitleLabel : Label
-    private var wholeText = ""
-    private lateinit var textSections : List<String>
+    private val conversationTextLabel: Label
+    private val conversationTitleLabel: Label
+    private var textSections: List<String> = listOf("")
     private var currentSection = -1
-    private val nameBGImg               : Image
-    private val conversationBGImg       : Image
+    private val nameBGImg: Image
+    private val conversationBGImg: Image
 
     init
     {
-        conversationBGImg = makeImage(skin["label-bg-paper-sand"], Scene2DLayout(200f, 60f, Constant.WIDTHf/2-90f,  2f), this)
-        nameBGImg         = makeImage(skin["label-bg-paper-sand"], Scene2DLayout(120f, 22f, Constant.WIDTHf/2-90f, 64f), this)
-        setPosition(0f, -86f)
+        val panelWidth = (Constant.WIDTHf - 24f).coerceAtLeast(200f)
+        val panelX = (Constant.WIDTHf - panelWidth) / 2f
+
+        conversationBGImg = makeImage(
+            skin["label-bg-paper-sand"],
+            Scene2DLayout(panelWidth, 78f, panelX, 6f),
+            this
+        )
+        nameBGImg = makeImage(
+            skin["label-bg-paper-sand"],
+            Scene2DLayout(184f, 22f, panelX + 8f, 88f),
+            this
+        )
+
+        // The widget slides up from below the screen when a conversation starts.
+        setPosition(0f, -112f)
 
         conversationTextLabel = makeLabel(
-
-                style  = skin["default"],
-                text   = "Test Label",
-                layout = LabelLayout(192f, 52f, Constant.WIDTHf/2-86f, 58f, Align.topLeft, Align.topLeft, true),
-                parent = this
-        )
+            style = skin["default"],
+            text = "",
+            layout = LabelLayout(
+                panelWidth - 32f, 66f,
+                panelX + 16f, 12f,
+                Align.topLeft, Align.topLeft, true
+            ),
+            parent = this
+        ).apply {
+            setWrap(true)
+            setAlignment(Align.topLeft)
+            setFontScale(0.9f)
+        }
 
         conversationTitleLabel = makeLabel(
-
-                style  = skin["default"],
-                text   = "",
-                layout = LabelLayout(112f, 16f, Constant.WIDTHf/2-86f, 82f, Align.topLeft, Align.topLeft),
-                parent = this
-        )
+            style = skin["default"],
+            text = "",
+            layout = LabelLayout(
+                168f, 16f,
+                panelX + 16f, 91f,
+                Align.topLeft, Align.topLeft
+            ),
+            parent = this
+        ).apply {
+            setFontScale(0.9f)
+            setAlignment(Align.left)
+        }
     }
 
     fun setContent(mainText: String = "", title: String = "")
     {
         currentSection = -1
-        wholeText = mainText
-        conversationTitleLabel.txt = title
-        textSections = mainText.split("|")
-        nextSection()
+        textSections = paginateSections(mainText)
+        conversationTitleLabel.txt = title.take(28)
 
-        if(title.isEmpty())
-        {
-            conversationTitleLabel.remove()
-            nameBGImg.remove()
-        }
-        else
-        {
-            addActor(nameBGImg)
-            addActor(conversationTitleLabel)
-        }
+        nameBGImg.isVisible = title.isNotBlank()
+        conversationTitleLabel.isVisible = title.isNotBlank()
+
+        nextSection()
     }
 
-    /** @return false if the last section is already shown */
-    fun nextSection() : Boolean
+    /**
+     * Keeps explicit '|' dialogue breaks and also paginates very long lines.
+     * Each page is deliberately short enough to fit inside the dialogue box.
+     */
+    private fun paginateSections(text: String): List<String>
     {
-        when(currentSection)
-        {
-            -1                      -> currentSection = 0
-            textSections.size - 1   -> { currentSection = -1; return false }
-            else                    -> currentSection++
+        val pages = mutableListOf<String>()
+        val maxCharacters = 150
+
+        text.split("|").forEach { section ->
+            val words = section.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+            if (words.isEmpty())
+            {
+                pages.add("")
+            }
+            else
+            {
+                var page = StringBuilder()
+                for (word in words)
+                {
+                    val extra = if (page.isEmpty()) word.length else word.length + 1
+                    if (page.isNotEmpty() && page.length + extra > maxCharacters)
+                    {
+                        pages.add(page.toString())
+                        page = StringBuilder()
+                    }
+                    if (page.isNotEmpty()) page.append(' ')
+                    page.append(word)
+                }
+                if (page.isNotEmpty()) pages.add(page.toString())
+            }
         }
+
+        return pages.ifEmpty { listOf("") }
+    }
+
+    /** @return false if the last page is already being shown. */
+    fun nextSection(): Boolean
+    {
+        when (currentSection)
+        {
+            -1 -> currentSection = 0
+            textSections.size - 1 -> {
+                currentSection = -1
+                return false
+            }
+            else -> currentSection++
+        }
+
         conversationTextLabel.txt = textSections[currentSection]
         return true
     }
