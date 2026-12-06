@@ -8,7 +8,7 @@ data class PlayerAppearance(
     var skinTone: Int = 0
 ) {
     fun normalized(): PlayerAppearance {
-        playerName = playerName.trim().ifEmpty { "Aventurero" }.take(18)
+        playerName = playerName.replace("|", "").replace("\n", " ").replace("\r", " ").trim().ifEmpty { "Aventurero" }.take(18)
         hairStyle = hairStyle.coerceIn(0, 3)
         clothesStyle = clothesStyle.coerceIn(0, 3)
         skinTone = skinTone.coerceIn(0, 3)
