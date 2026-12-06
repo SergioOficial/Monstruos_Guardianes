@@ -94,6 +94,8 @@ class EntityComponentSystem
      */
     fun changeGameArea(mapID: Int, startFieldID: Int)
     {
+        // Persist the current map before constructing the next WorldScreen replaces CoreSL.world.
+        SaveGameManager.saveActiveGame()
         Services.ScreenManager().pushScreen(WorldScreen(mapID, startFieldID, false))
     }
 
