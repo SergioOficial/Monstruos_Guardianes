@@ -326,7 +326,7 @@ class HUD
             heroInput.talking = true
             return
         }
-        Services.ScreenManager().pushScreen(InventoryScreen(heroTeam, heroInventory))
+        Services.ScreenManager().pushScreen(InventoryScreen(heroTeam, heroInventory) { SaveGameManager.saveActiveGame() })
     }
 
     private fun onMainMenuButton()
