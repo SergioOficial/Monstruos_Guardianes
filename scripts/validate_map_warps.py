@@ -7,8 +7,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 MAP_DIR = Path("android/assets/tilemaps")
-MAP_RE = re.compile(r"^targetMapID:\\s*(\\d+)\\s*,\\s*warpTargetID:\\s*(\\d+)\\s*$")
-TARGET_RE = re.compile(r"^warpTargetID:\\s*(\\d+)\\s*$")
+MAP_RE = re.compile(r"^targetMapID:\s*(\d+)\s*,\s*warpTargetID:\s*(\d+)\s*$")
+TARGET_RE = re.compile(r"^warpTargetID:\s*(\d+)\s*$")
 
 
 def properties(obj):
@@ -90,6 +90,6 @@ def main():
 if __name__ == "__main__":
     problems = main()
     if problems:
-        print("\\n".join(problems), file=sys.stderr)
+        print("\n".join(problems), file=sys.stderr)
         sys.exit(1)
     print("OK: todos los destinos warpField y warpStart existen.")
