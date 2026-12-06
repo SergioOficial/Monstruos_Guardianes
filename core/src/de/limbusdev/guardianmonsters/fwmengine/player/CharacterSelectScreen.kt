@@ -114,7 +114,9 @@ class CharacterSelectScreen(private val lanMode: Boolean) : Screen {
         profile = SaveGameManager.getProfile(slot)
         nameField.text = profile.playerName
         val exists = SaveGameManager.hasSlotSave(slot)
-        val guardianCount = if (exists) SaveGameManager.getCurrentGameState().team.size else 0
+        val guardianCount = if (exists) runCatching {
+            SaveGameManager.getCurrentGameState().team.size
+        }.getOrDefault(0) else 0
         detail.setText(
             if (exists && lanMode && guardianCount == 0) "CASILLA ${slot + 1} · AÚN SIN GUARDIANES"
             else if (exists) "CASILLA ${slot + 1} · PARTIDA GUARDADA"
