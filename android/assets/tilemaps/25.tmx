@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.2" tiledversion="1.2.4" orientation="orthogonal" renderorder="right-down" width="64" height="32" tilewidth="16" tileheight="16" infinite="0" nextlayerid="20" nextobjectid="500">
+<map version="1.2" tiledversion="1.2.4" orientation="orthogonal" renderorder="right-down" width="64" height="32" tilewidth="16" tileheight="16" infinite="0" nextlayerid="20" nextobjectid="502">
  <properties>
   <property name="musicIndex" type="int" value="2"/>
   <property name="musicType" value="town"/>
@@ -344,7 +344,6 @@ path: SSTOP</property>
    <properties>
     <property name="CharacterSpriteComponent">male: true,
 index: 4</property>
-    <property name="CheckPointDependentDisableComponent" value="checkPointIDs: [1,2]"/>
     <property name="ColliderComponent" value=""/>
     <property name="ConversationComponent" value="enabled: true, name: person_name_25_15, text: person_25_15"/>
     <property name="InputComponent" value=""/>
@@ -961,6 +960,17 @@ path: SSTOP</property>
    <properties>
     <property name="ColliderComponent" value="isTrigger: true"/>
     <property name="WarpStartComponent" value="targetMapID: 251, warpTargetID: 1"/>
+   </properties>
+  </object>
+  <object id="500" name="warpTarget" x="160" y="160" width="16" height="16">
+   <properties>
+    <property name="WarpTargetComponent" value="warpTargetID: 5"/>
+   </properties>
+  </object>
+  <object id="501" name="warpStart" x="160" y="144" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value="isTrigger: true"/>
+    <property name="WarpStartComponent" value="targetMapID: 253, warpTargetID: 1"/>
    </properties>
   </object>
  </objectgroup>

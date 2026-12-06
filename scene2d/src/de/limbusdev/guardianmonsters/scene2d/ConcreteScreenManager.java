@@ -33,6 +33,11 @@ public class ConcreteScreenManager implements IScreenManager
      * Removes the current screen from the stack and returns to the previous one
      */
     public void popScreen() {
+        // Never pop the last screen: doing so leaves Game without a valid screen
+        // and can crash when returning from a secondary menu.
+        if (gameStateStack.size <= 1) {
+            return;
+        }
         Screen oldScreen = gameStateStack.pop();
         game.setScreen(gameStateStack.peek());
         oldScreen.dispose();

@@ -33,12 +33,20 @@ class LanBattleScreen : Screen {
     private val address = Label("", skin)
     private val hpLabel = Label("Tu equipo: 100 HP     Rival: 100 HP", skin)
     private val turnLabel = Label("Esperando partida", skin)
-    private val ipField = TextField("", skin)
-    private val attackButton = TextButton("ATACAR", skin)
-    private val defendButton = TextButton("DEFENDER", skin)
-    private val hostButton = TextButton("CREAR PARTIDA", skin)
-    private val joinButton = TextButton("UNIRSE", skin)
-    private val backButton = TextButton("VOLVER", skin)
+    // The default skin has no registered TextFieldStyle. Build one from
+    // drawables/fonts that are already present so opening LAN never crashes.
+    private val ipField = TextField("", TextField.TextFieldStyle().apply {
+        font = skin.getFont("font16")
+        fontColor = com.badlogic.gdx.graphics.Color.WHITE
+        background = skin.getDrawable("black")
+        cursor = skin.getDrawable("black")
+        selection = skin.getDrawable("black")
+    })
+    private val attackButton = TextButton("ATACAR", skin, "button-96x32")
+    private val defendButton = TextButton("DEFENDER", skin, "button-96x32")
+    private val hostButton = TextButton("CREAR PARTIDA", skin, "button-96x32")
+    private val joinButton = TextButton("UNIRSE", skin, "button-96x32")
+    private val backButton = TextButton("VOLVER", skin, "button-96x32")
 
     @Volatile private var socket: Socket? = null
     @Volatile private var server: ServerSocket? = null
@@ -55,30 +63,30 @@ class LanBattleScreen : Screen {
     init {
         val root = Table()
         root.setFillParent(true)
-        root.pad(12f)
-        root.defaults().pad(4f)
+        root.pad(6f)
+        root.defaults().pad(2f)
         val title = Label("ARENA LAN · DUELO DE GUARDIANES", skin)
         title.setAlignment(Align.center)
-        root.add(title).colspan(2).expandX().fillX().padBottom(12f)
+        root.add(title).colspan(2).expandX().fillX().padBottom(4f)
         root.row()
         root.add(status).colspan(2).expandX().fillX().center()
         root.row()
         root.add(address).colspan(2).expandX().fillX().center()
         root.row()
-        root.add(hostButton).width(180f).height(38f)
+        root.add(hostButton).width(160f).height(30f)
         root.add(joinButton).width(180f).height(38f)
         root.row()
         ipField.messageText = "IP del jugador que creó la sala"
-        root.add(ipField).colspan(2).width(300f).height(36f)
+        root.add(ipField).colspan(2).width(280f).height(28f)
         root.row()
         root.add(hpLabel).colspan(2).expandX().fillX().center().padTop(10f)
         root.row()
         root.add(turnLabel).colspan(2).expandX().fillX().center()
         root.row()
-        root.add(attackButton).width(150f).height(42f)
+        root.add(attackButton).width(140f).height(34f)
         root.add(defendButton).width(150f).height(42f)
         root.row()
-        root.add(backButton).colspan(2).width(150f).height(36f).padTop(10f)
+        root.add(backButton).colspan(2).width(130f).height(30f).padTop(2f)
         stage.addActor(root)
 
         hostButton.addListener(click { hostGame() })
@@ -103,6 +111,7 @@ class LanBattleScreen : Screen {
         Thread({
             try {
                 val listener = ServerSocket(47821)
+                listener.soTimeout = 120000
                 server = listener
                 val client = listener.accept()
                 socket = client
@@ -136,7 +145,8 @@ class LanBattleScreen : Screen {
         joinButton.isDisabled = true
         Thread({
             try {
-                val client = Socket(ip, 47821)
+                val client = Socket()
+                client.connect(java.net.InetSocketAddress(ip, 47821), 8000)
                 socket = client
                 writer = PrintWriter(client.getOutputStream(), true)
                 gameStarted = true
@@ -174,7 +184,8 @@ class LanBattleScreen : Screen {
                             } else {
                                 myHp = clientHp
                                 enemyHp = hostHp
-                                turn = if (hostTurn == 1) 2 else 1
+                                // turn conserva el turno del anfitrión: 1 = host, 2 = cliente.
+                                turn = hostTurn
                             }
                             gameStarted = true
                             status.setText(if (myHp <= 0 || enemyHp <= 0) "¡Combate terminado!" else "Conexión LAN activa")
@@ -268,7 +279,9 @@ class LanBattleScreen : Screen {
     override fun resize(width: Int, height: Int) { stage.viewport.update(width, height, true) }
     override fun pause() {}
     override fun resume() {}
-    override fun hide() {}
+    override fun hide() {
+        if (Gdx.input.inputProcessor === stage) Gdx.input.inputProcessor = null
+    }
     override fun dispose() {
         closed.set(true)
         try { socket?.close() } catch (_: Exception) {}
