@@ -50,12 +50,24 @@ class SaveGameManager {
         fun selectSlot(slot: Int) {
             require(slot in 0 until SLOT_COUNT)
             activeSlot = slot
+            prefs().putInteger("activeSlot", slot).flush()
+            SaveGameComponent.resetCheckPoints()
             gameState = null
             getCurrentGameState()
         }
 
-        fun hasSlotSave(slot: Int): Boolean =
-            slot in 0 until SLOT_COUNT && Gdx.files.local(savePath(slot)).exists()
+        fun hasSlotSave(slot: Int): Boolean {
+            if (slot !in 0 until SLOT_COUNT) return false
+            val target = Gdx.files.local(savePath(slot))
+            if (slot == 0 && !target.exists()) {
+                val legacy = Gdx.files.local("gamestate/gamestate0.sav")
+                if (legacy.exists()) {
+                    target.parent().mkdirs()
+                    runCatching { legacy.copyTo(target) }
+                }
+            }
+            return target.exists()
+        }
 
         fun doesGameSaveExist() = hasSlotSave(activeSlot)
 
@@ -113,7 +125,10 @@ class SaveGameManager {
         }
 
         fun getCurrentGameState(): GameState {
-            if (gameState == null) gameState = loadSaveGame()
+            if (gameState == null) {
+                activeSlot = prefs().getInteger("activeSlot", activeSlot).coerceIn(0, SLOT_COUNT - 1)
+                gameState = loadSaveGame()
+            }
             return gameState!!
         }
 
