@@ -224,7 +224,7 @@ class HUD
         // Hide Menus
         mainMenuButton.isVisible = false
         menuButtons.isVisible = false
-        bButton.isVisible = false
+        // Keep B visible so the player can close the conversation at any time.
         cButton.isVisible = false
 
         // Retrieve and set conversation content
