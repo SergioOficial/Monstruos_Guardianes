@@ -850,12 +850,6 @@ path: SSTOP</property>
     <property name="fieldID" type="int" value="5"/>
    </properties>
   </object>
-  <object id="381" name="warpField" x="160" y="160" width="16" height="16">
-   <properties>
-    <property name="targetID" type="int" value="253"/>
-    <property name="targetWarpPointID" type="int" value="1"/>
-   </properties>
-  </object>
   <object id="389" name="warpStart" x="464" y="496" width="16" height="16">
    <properties>
     <property name="ColliderComponent" value="isTrigger: true"/>
@@ -962,12 +956,12 @@ path: SSTOP</property>
     <property name="WarpStartComponent" value="targetMapID: 251, warpTargetID: 1"/>
    </properties>
   </object>
-  <object id="500" name="warpTarget" x="160" y="160" width="16" height="16">
+  <object id="500" name="warpTarget" x="160" y="144" width="16" height="16">
    <properties>
     <property name="WarpTargetComponent" value="warpTargetID: 5"/>
    </properties>
   </object>
-  <object id="501" name="warpStart" x="160" y="144" width="16" height="16">
+  <object id="501" name="warpStart" x="160" y="160" width="16" height="16">
    <properties>
     <property name="ColliderComponent" value="isTrigger: true"/>
     <property name="WarpStartComponent" value="targetMapID: 253, warpTargetID: 1"/>
