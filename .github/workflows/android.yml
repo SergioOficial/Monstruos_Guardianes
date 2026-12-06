@@ -89,10 +89,18 @@ jobs:
           sha256sum "$APK"
 
       - name: Publicar APK compilado y validado
+        id: publish
         if: success() && github.ref == 'refs/heads/main'
         shell: bash
         run: |
           set -euo pipefail
+          git fetch origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo "current=false" >> "$GITHUB_OUTPUT"
+            echo "La rama main avanzó durante la compilación; se omite publicar este APK antiguo. La ejecución más reciente compilará el código actual."
+            exit 0
+          fi
+          echo "current=true" >> "$GITHUB_OUTPUT"
           mkdir -p downloads
           install -m 0644 android/build/outputs/apk/debug/android-debug.apk downloads/Monstruos-Guardianes.apk
           test -s downloads/Monstruos-Guardianes.apk
@@ -108,7 +116,7 @@ jobs:
           fi
 
       - name: Crear o actualizar lanzamiento de GitHub
-        if: success() && github.ref == 'refs/heads/main'
+        if: success() && github.ref == 'refs/heads/main' && steps.publish.outputs.current == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
