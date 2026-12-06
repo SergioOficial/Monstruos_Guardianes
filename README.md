@@ -42,6 +42,14 @@ Monstruos Guardianes es una adaptación del proyecto original **Guardian Monster
 
 La APK se compila mediante GitHub Actions. La compilación correcta verifica que el proyecto genera el paquete Android, pero no sustituye las pruebas completas en un teléfono.
 
+## 🧑‍🚀 Personajes y guardado
+
+Puedes crear hasta **cuatro personajes** en casillas independientes. Cada uno tiene su propio nombre, peinado, ropa, tono de piel y partida de historia, con su equipo de Guardianes, inventario y progreso separados. La apariencia elegida se representa con un sprite pixelart dentro del juego.
+
+El progreso se guarda automáticamente cada pocos segundos y cuando la aplicación se pausa o se sale de la pantalla de juego. No hace falta pulsar GUARDAR manualmente. Los guardados antiguos se conservan en la primera casilla cuando el archivo anterior está disponible.
+
+La guía para jugadores está en [`docs/tutorial.html`](docs/tutorial.html).
+
 ## 🌎 Traducción al español
 
 Se han completado las traducciones de las claves presentes en los archivos de interfaz general, mapas incluidos, ataques, combates, elementos, inventario y descripciones de criaturas. Los nombres propios de las criaturas y términos propios del universo se conservan cuando corresponde.
@@ -72,14 +80,14 @@ Esta base deja preparada la clasificación para un futuro evento de búsqueda de
 
 ## 📡 Combate LAN por turnos
 
-Desde el menú principal, abre **COMBATE LAN** para jugar un duelo entre dos dispositivos conectados a la misma red Wi-Fi o al punto de acceso de uno de ellos.
+Desde el menú principal, abre **COMBATE LAN** y selecciona una de tus casillas guardadas que ya tenga Guardianes. El duelo usa el nombre del personaje, la cantidad de Guardianes y sus niveles para calcular la vida y la fuerza de ataque. Los dos dispositivos deben estar conectados a la misma red Wi-Fi o al punto de acceso de uno de ellos.
 
 1. En el primer dispositivo, pulsa **CREAR PARTIDA**.
 2. Comparte la IP que aparece en pantalla con el segundo jugador.
 3. En el segundo dispositivo, escribe esa IP y pulsa **UNIRSE**.
 4. Cuando estén conectados, los jugadores alternan turnos y pueden **ATACAR** o **DEFENDER**.
 
-La conexión usa TCP en el puerto **47821**. Ambos dispositivos deben estar en la misma red y esta debe permitir la comunicación entre equipos. Esta primera versión LAN es un duelo funcional básico de prueba; todavía no sincroniza equipos reales de Guardianes, habilidades, objetos ni estadísticas de la aventura.
+La conexión usa TCP en el puerto **47821**. Ambos dispositivos deben estar en la misma red y esta debe permitir la comunicación entre equipos. Esta versión sigue siendo un duelo básico de prueba con **ATACAR** y **DEFENDER**; todavía no reproduce las habilidades individuales, especies, objetos ni movimientos propios de cada Guardián.
 
 ## 🧰 Compilar desde el código fuente
 
