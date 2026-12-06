@@ -364,9 +364,9 @@ people:
 actions:
 [
 &quot;A,say(25_16_0)&quot;,
-&quot;A,walk(ESTOP)&quot;,
 &quot;B,say(25_17_0)&quot;,
-&quot;A,walk(W,W,W,W)&quot;
+&quot;A,say(25_16_1)&quot;,
+&quot;B,say(25_17_1)&quot;
 ]</property>
    </properties>
   </object>
