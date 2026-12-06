@@ -25,6 +25,7 @@ import de.limbusdev.guardianmonsters.fwmengine.world.ecs.GameArea
 import de.limbusdev.guardianmonsters.fwmengine.world.ui.widgets.ConversationWidget
 import de.limbusdev.guardianmonsters.fwmengine.world.ui.widgets.DPad
 import de.limbusdev.guardianmonsters.inventory.InventoryScreen
+import de.limbusdev.guardianmonsters.guardians.GuardiansServiceLocator
 import de.limbusdev.guardianmonsters.services.Services
 import de.limbusdev.utils.extensions.f
 import de.limbusdev.utils.geometry.IntVec2
@@ -233,7 +234,15 @@ class HUD
         // A missing translation must never crash the game or close the world screen.
         // Keep the original key visible as a safe fallback.
         val mapBundle = Services.I18N().i18nMap(mapID)
-        val conversationText = runCatching { mapBundle.get(text) }.getOrElse { text }
+        val saveGame = hero.get<SaveGameComponent>()
+        val parentsVisited = saveGame?.isCheckPointEnabled(1) == true &&
+                saveGame.isCheckPointEnabled(2)
+        val alreadyHasGuardian = heroTeam.size > 0
+        val displayedText = if (
+            mapID == 25 && name == "person_name_25_15" &&
+            (parentsVisited || alreadyHasGuardian)
+        ) "person_25_15_after" else text
+        val conversationText = runCatching { mapBundle.get(displayedText) }.getOrElse { displayedText }
         val conversationTitle = runCatching { mapBundle.get(name) }.getOrElse { name }
         conversationWidget.setContent(conversationText, conversationTitle)
 
@@ -260,6 +269,22 @@ class HUD
 
     private fun closeConversation()
     {
+        // Tío Fir entrega el primer Guardián solo después de hablar con ambos padres.
+        val finishedConversation = interactionGameObject?.get<ConversationComponent>()
+        if (
+            gameArea.areaID == 25 &&
+            finishedConversation?.name == "person_name_25_15" &&
+            heroTeam.size == 0
+        ) {
+            val saveGame = hero.get<SaveGameComponent>()
+            if (saveGame?.isCheckPointEnabled(1) == true &&
+                saveGame.isCheckPointEnabled(2)
+            ) {
+                heroTeam += GuardiansServiceLocator.guardianFactory.createGuardian(1, 1)
+                saveGame.enableCheckPoint(3)
+            }
+        }
+
         mainMenuButton.isVisible = true
         conversationWidget.addAction(moveTo(0f, -50f, .5f, Interpolation.exp10In) then hideActor())
         heroInput.talking = false
