@@ -140,12 +140,14 @@ class MainMenuScreen : Screen
             Dialog("GUÍA DE MONSTRUOS GUARDIANES", skin)
                 .text(
                     "¡Bienvenido a Monstruos Guardianes!\n\n" +
-                    "• Explora el mundo y sigue los caminos.\n" +
-                    "• Habla con los personajes para descubrir pistas.\n" +
-                    "• Encuentra objetos y revisa tu inventario.\n" +
-                    "• Forma tu equipo de Guardianes y usa sus habilidades.\n" +
-                    "• En combate, elige acciones y objetivos con los botones de la pantalla.\n" +
-                    "• Guarda tu progreso y usa CONTINUAR para volver a tu partida."
+                    "MOVIMIENTO\nUsa la cruceta de la izquierda para caminar por el mundo.\n\n" +
+                    "BOTONES DE ACCIÓN\nA: hablar, examinar objetos y avanzar los diálogos.\n" +
+                    "B: cerrar un diálogo.\n" +
+                    "C: abrir directamente tu equipo y el inventario.\n\n" +
+                    "AVENTURA\nHabla con los personajes, lee los letreros y busca pistas.\n" +
+                    "Pisa los interruptores y empuja las cajas cuando sea necesario.\n" +
+                    "Forma tu equipo de Guardianes y utiliza sus habilidades en combate.\n\n" +
+                    "PROGRESO\nUsa GUARDAR en el menú y CONTINUAR para recuperar tu partida."
                 )
                 .button("¡ENTENDIDO!")
                 .show(stage)
