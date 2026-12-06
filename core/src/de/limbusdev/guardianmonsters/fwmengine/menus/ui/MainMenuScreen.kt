@@ -52,6 +52,7 @@ class MainMenuScreen : Screen
 
     override fun show()
     {
+        Gdx.input.inputProcessor = stage
         Services.Audio().playLoopMusic(AssetPath.Audio.Music.BG_TOWN_0)
         introScreen.addAction(fadeIn(1f) then delay(1f) then fadeOut(1f) then hideActor())
         black.addAction(delay(3f) then fadeOut(1f) then hideActor())
@@ -140,7 +141,7 @@ class MainMenuScreen : Screen
         val buttonGuide = TextButton("CÓMO JUGAR", skin, "button-96x32")
         buttonGuide.replaceOnButtonClick {
             val guideText = Label(
-                "¡Bienvenido a Monstruos Guardianes!\\n\\n" +
+                "¡Bienvenido a Monstruos Guardianes!\n\\n" +
                 "MOVIMIENTO\\nUsa la cruceta de la izquierda para caminar.\\n\\n" +
                 "BOTONES\\nA: hablar, examinar y avanzar los diálogos.\\n" +
                 "B: cerrar el diálogo.\\n" +
@@ -158,9 +159,9 @@ class MainMenuScreen : Screen
             guideScroll.setScrollingDisabled(true, false)
 
             val guideDialog = Dialog("GUÍA DE MONSTRUOS GUARDIANES", skin)
-            guideDialog.getContentTable().add(guideScroll).width(360f).height(148f).pad(8f)
+            guideDialog.getContentTable().add(guideScroll).width(350f).height(166f).pad(8f)
             guideDialog.button("¡ENTENDIDO!")
-            guideDialog.setSize(390f, 218f)
+            guideDialog.setSize(380f, 236f)
             guideDialog.setPosition(Constant.WIDTHf / 2f, Constant.HEIGHTf / 2f, Align.center)
             guideDialog.show(stage)
         }
