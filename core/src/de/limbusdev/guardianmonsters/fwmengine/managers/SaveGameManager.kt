@@ -140,9 +140,9 @@ class SaveGameManager
             inventory.putIntoInventory(items.getItem("sword-wood"))
             inventory.putIntoInventory(items.getItem("claws-wood"))
 
+            // El primer Guardián se entrega durante la ceremonia con el tío Fir.
+            // El jugador comienza sin Guardianes y lo recibe al completar la introducción.
             val team = TeamComponent()
-            val factory = GuardiansServiceLocator.guardianFactory
-            team.team.plus(factory.createGuardian(1, 1))
 
             gameState = GameState(
 
@@ -178,7 +178,12 @@ class SaveGameManager
                     println(gameState!!.toString())
                     input.close()
                 }
-                catch (e: Exception) { e.printStackTrace() }
+                catch (e: Exception)
+                {
+                    e.printStackTrace()
+                    // Un archivo de guardado dañado no debe impedir volver a entrar al juego.
+                    gameState = newSaveGame()
+                }
             }
             else { newSaveGame() }
 
