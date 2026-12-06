@@ -62,6 +62,7 @@ class HUD
 
     private lateinit var aButton        : Button
     private lateinit var bButton        : Button
+    private lateinit var cButton        : Button
 
     private var dpadTouchDownStart      : Long = 0
     private var currentlyShownHUDWidget = HUDWidgets.NONE
@@ -166,10 +167,14 @@ class HUD
             }
         }
 
+        // C gives direct access to the Guardian team/inventory, like a third PSP action key.
+        cButton = GMWorldFactory.HUDBP.createCButton { onShowInventoryButton() }
+
         menuButtons.isVisible = false
 
         stage.addActor(aButton)
         stage.addActor(bButton)
+        stage.addActor(cButton)
         stage.addActor(mainMenuButton)
         stage.addActor(menuButtons)
 
@@ -220,6 +225,7 @@ class HUD
         mainMenuButton.isVisible = false
         menuButtons.isVisible = false
         bButton.isVisible = false
+        cButton.isVisible = false
 
         // Retrieve and set conversation content
         // A missing translation must never crash the game or close the world screen.
@@ -258,6 +264,7 @@ class HUD
         currentlyShownHUDWidget = HUDWidgets.NONE
 
         bButton.isVisible = true
+        cButton.isVisible = true
 
         // Cut-scene speakers may not have an InputComponent.
         interactionGameObject?.get<InputComponent>()?.talking = false
