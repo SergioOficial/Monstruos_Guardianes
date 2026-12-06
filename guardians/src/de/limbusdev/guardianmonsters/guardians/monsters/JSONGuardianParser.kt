@@ -93,6 +93,7 @@ object JSONGuardianParser
     private class JSONGuardianSpeciesDescription
     {
         internal var id                     : Int = 0
+        internal var rank                   : String = "C"
         internal var metamorphosisNodes     : IntArray? = null
         internal var abilities              : Array<JSONGuardianAbility>? = null
         internal var basestats              : JSONGuardianBaseStats? = null
@@ -210,7 +211,8 @@ object JSONGuardianParser
                 equipmentGraph,
                 metamorphosisNodes,
                 head, body, hand, feet,
-                metaForms
+                metaForms,
+                GuardianRank.fromCode(spec.rank)
         )
 
         if (Constant.PRINT_PARSED_GUARDIAN)
