@@ -165,18 +165,20 @@ class MainMenuScreen : Screen
             guideDialog.show(stage)
         }
         tableButtons.add(buttonGuide).size(112f, 32f).spaceBottom(2f)
+        tableButtons.row()
         val buttonLan = TextButton("COMBATE LAN", skin, "button-96x32")
         buttonLan.replaceOnButtonClick {
             Services.ScreenManager().pushScreen(LanBattleScreen())
         }
         tableButtons.add(buttonLan).size(112f, 32f).spaceBottom(2f)
-
+        tableButtons.row()
 
         val buttonWhatsApp = TextButton("REPORTAR ERROR", skin, "button-96x32")
         buttonWhatsApp.replaceOnButtonClick {
             Gdx.net.openURI("https://wa.me/5358090650?text=Hola%2C%20encontr%C3%A9%20un%20error%20o%20un%20texto%20sin%20traducir%20en%20Monstruos%20Guardianes.")
         }
         tableButtons.add(buttonWhatsApp).size(112f, 32f).spaceBottom(2f)
+        tableButtons.row()
 
         startMenu.addActor(tableButtons)
         startMenu.isVisible = false
