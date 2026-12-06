@@ -13,6 +13,7 @@ import com.badlogic.gdx.utils.Align
 import com.badlogic.gdx.utils.viewport.FitViewport
 import de.limbusdev.guardianmonsters.Constant
 import de.limbusdev.guardianmonsters.services.Services
+import de.limbusdev.guardianmonsters.fwmengine.managers.SaveGameManager
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.io.PrintWriter
@@ -26,7 +27,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * Two-player turn-based LAN duel. Both devices must be connected to the same Wi-Fi
  * network or to one device's hotspot. The host listens on TCP port 47821.
  */
-class LanBattleScreen : Screen {
+class LanBattleScreen(private val slot: Int = SaveGameManager.activeSlot()) : Screen {
     private val stage = Stage(FitViewport(Constant.WIDTHf, Constant.HEIGHTf))
     private val skin: Skin = Services.UI().defaultSkin
     private val status = Label("Conecta dos dispositivos a la misma red Wi-Fi.", skin)
@@ -59,8 +60,23 @@ class LanBattleScreen : Screen {
     private var defending = false
     private var enemyDefending = false
     private var gameStarted = false
+    private var myName = "Jugador"
+    private var enemyName = "Rival"
+    private var myAttackPower = 15
+    private var enemyAttackPower = 15
+    private var guardianCount = 0
 
     init {
+        SaveGameManager.selectSlot(slot)
+        val profile = SaveGameManager.getProfile(slot)
+        myName = profile.playerName
+        val savedTeam = SaveGameManager.getCurrentGameState().team
+        guardianCount = savedTeam.size
+        val levels = savedTeam.values().map { it.stats.level }
+        myHp = (100 + guardianCount * 20 + levels.sum() * 5).coerceAtMost(500)
+        myAttackPower = (15 + guardianCount * 3 + (levels.maxOrNull() ?: 0) * 2).coerceAtMost(60)
+        enemyHp = 100
+        status.setText("$myName · $guardianCount Guardianes preparados")
         val root = Table()
         root.setFillParent(true)
         root.pad(6f)
@@ -116,6 +132,7 @@ class LanBattleScreen : Screen {
                 val client = listener.accept()
                 socket = client
                 writer = PrintWriter(client.getOutputStream(), true)
+                writer?.println("HELLO|$myName|$myHp|$myAttackPower")
                 gameStarted = true
                 sendState()
                 Gdx.app.postRunnable {
@@ -149,6 +166,7 @@ class LanBattleScreen : Screen {
                 client.connect(java.net.InetSocketAddress(ip, 47821), 8000)
                 socket = client
                 writer = PrintWriter(client.getOutputStream(), true)
+                writer?.println("HELLO|$myName|$myHp|$myAttackPower")
                 gameStarted = true
                 Gdx.app.postRunnable {
                     status.setText("Conectado. Esperando el turno…")
@@ -170,7 +188,19 @@ class LanBattleScreen : Screen {
             val reader = BufferedReader(InputStreamReader(client.getInputStream()))
             while (!closed.get()) {
                 val line = reader.readLine() ?: break
-                if (line.startsWith("STATE|")) {
+                if (line.startsWith("HELLO|")) {
+                    val parts = line.split("|")
+                    if (parts.size >= 4) {
+                        enemyName = parts[1].take(18)
+                        enemyHp = parts[2].toIntOrNull() ?: enemyHp
+                        enemyAttackPower = parts[3].toIntOrNull() ?: enemyAttackPower
+                        Gdx.app.postRunnable {
+                            status.setText("$myName vs $enemyName")
+                            updateUi()
+                            if (isHost) sendState()
+                        }
+                    }
+                } else if (line.startsWith("STATE|")) {
                     val parts = line.split("|")
                     if (parts.size == 4) {
                         val hostHp = parts[1].toIntOrNull() ?: continue
@@ -192,7 +222,7 @@ class LanBattleScreen : Screen {
                             updateUi()
                         }
                     }
-                } else if (line == "ATTACK" || line == "DEFEND") {
+                } else if (line == "DEFEND" || line.startsWith("ATTACK|")) {
                     Gdx.app.postRunnable { receiveAction(line) }
                 }
             }
@@ -215,10 +245,10 @@ class LanBattleScreen : Screen {
         val myTurn = if (isHost) turn == 1 else turn == 2
         if (!myTurn) return
         if (action == "ATTACK") {
-            enemyHp = (enemyHp - if (enemyDefending) 8 else 15).coerceAtLeast(0)
+            enemyHp = (enemyHp - if (enemyDefending) (myAttackPower / 2).coerceAtLeast(5) else myAttackPower).coerceAtLeast(0)
             enemyDefending = false
             turn = if (isHost) 2 else 1
-            if (isHost) sendState() else writer?.println("ATTACK")
+            if (isHost) sendState() else writer?.println("ATTACK|$myAttackPower")
         } else {
             defending = true
             turn = if (isHost) 2 else 1
@@ -230,9 +260,12 @@ class LanBattleScreen : Screen {
 
     private fun receiveAction(action: String) {
         if (!isHost || turn != 2 || myHp <= 0 || enemyHp <= 0) return
-        if (action == "ATTACK") myHp = (myHp - if (defending) 8 else 15).coerceAtLeast(0)
+        if (action.startsWith("ATTACK|")) {
+            val damage = action.substringAfter("|").toIntOrNull() ?: enemyAttackPower
+            myHp = (myHp - if (defending) (damage / 2).coerceAtLeast(5) else damage).coerceAtLeast(0)
+            defending = false
+        }
         if (action == "DEFEND") enemyDefending = true
-        if (action == "ATTACK") defending = false
         turn = 1
         sendState()
         updateUi()
@@ -244,7 +277,7 @@ class LanBattleScreen : Screen {
     }
 
     private fun updateUi() {
-        hpLabel.setText("Tu equipo: $myHp HP     Rival: $enemyHp HP")
+        hpLabel.setText("$myName: $myHp HP     $enemyName: $enemyHp HP")
         val myTurn = gameStarted && if (isHost) turn == 1 else turn == 2
         turnLabel.setText(
             when {
