@@ -54,6 +54,22 @@ Si detectas cualquier texto sin traducir o un error de traducción, puedes avisa
 
 Se corrigió el lector de escenas para que interprete la propiedad `scenes` que utiliza la configuración de los mapas. Antes esperaba una propiedad llamada `actions`, por lo que podía dejar vacía la secuencia del tutorial y de las escenas automáticas.
 
+## 🏅 Rangos de rareza de los Guardianes
+
+Cada especie tiene ahora un rango persistente definido en `android/assets/data/guardians.json` y expuesto por `SpeciesDescription.rank`:
+
+| Rango | Rareza |
+|---|---|
+| C | Común |
+| B | Poco común |
+| A | Raro |
+| S | Épico |
+| SS | Legendario |
+
+Los rangos se cargan junto con los datos de cada especie. La clasificación inicial asigna **Erimat (especie 13)** como Guardián legendario, con rango SS; **Eggatch (especie 14)** queda en rango S. El rango no cambia al metamorfosear, porque pertenece a la especie.
+
+Esta base deja preparada la clasificación para un futuro evento de búsqueda del Guardián legendario. El evento, sus apariciones y recompensas todavía no están activados.
+
 ## 📡 Combate LAN por turnos
 
 Desde el menú principal, abre **COMBATE LAN** para jugar un duelo entre dos dispositivos conectados a la misma red Wi-Fi o al punto de acceso de uno de ellos.
