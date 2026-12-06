@@ -87,18 +87,20 @@ class EntityFactory(private val area: GameArea)
 
         val items = GuardiansServiceLocator.items
 
-        // Inventory
-        val inventory = Inventory()
-        inventory.putIntoInventory(items.getItem("bread"))
-        inventory.putIntoInventory(items.getItem("bread"))
-        inventory.putIntoInventory(items.getItem("bread"))
-        inventory.putIntoInventory(items.getItem("bread"))
-        inventory.putIntoInventory(items.getItem("potion-blue"))
-        inventory.putIntoInventory(items.getItem("potion-blue"))
-        inventory.putIntoInventory(items.getItem("potion-blue"))
-        inventory.putIntoInventory(items.getItem("angel-tear"))
-        inventory.putIntoInventory(items.getItem("sword-wood"))
-        inventory.putIntoInventory(items.getItem("claws-wood"))
+        // Each character restores its own inventory. New characters receive the starter items.
+        val inventory = if (restoreSave) gameState.inventory else Inventory()
+        if (!restoreSave) {
+            inventory.putIntoInventory(items.getItem("bread"))
+            inventory.putIntoInventory(items.getItem("bread"))
+            inventory.putIntoInventory(items.getItem("bread"))
+            inventory.putIntoInventory(items.getItem("bread"))
+            inventory.putIntoInventory(items.getItem("potion-blue"))
+            inventory.putIntoInventory(items.getItem("potion-blue"))
+            inventory.putIntoInventory(items.getItem("potion-blue"))
+            inventory.putIntoInventory(items.getItem("angel-tear"))
+            inventory.putIntoInventory(items.getItem("sword-wood"))
+            inventory.putIntoInventory(items.getItem("claws-wood"))
+        }
 
         val inventoryComp = InventoryComponent(inventory)
         hero.add(inventoryComp)
