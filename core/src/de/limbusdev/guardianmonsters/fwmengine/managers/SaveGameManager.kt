@@ -71,6 +71,8 @@ class SaveGameManager {
 
         fun doesGameSaveExist() = hasSlotSave(activeSlot)
 
+        fun hasAnySlotSave(): Boolean = (0 until SLOT_COUNT).any { hasSlotSave(it) }
+
         fun getProfile(slot: Int = activeSlot): PlayerAppearance {
             val p = prefs()
             val prefix = "slot$slot."
