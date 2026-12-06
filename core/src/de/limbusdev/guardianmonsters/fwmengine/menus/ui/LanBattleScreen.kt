@@ -103,6 +103,7 @@ class LanBattleScreen : Screen {
         Thread({
             try {
                 val listener = ServerSocket(47821)
+                listener.soTimeout = 120000
                 server = listener
                 val client = listener.accept()
                 socket = client
@@ -136,7 +137,8 @@ class LanBattleScreen : Screen {
         joinButton.isDisabled = true
         Thread({
             try {
-                val client = Socket(ip, 47821)
+                val client = Socket()
+                client.connect(java.net.InetSocketAddress(ip, 47821), 8000)
                 socket = client
                 writer = PrintWriter(client.getOutputStream(), true)
                 gameStarted = true
@@ -174,7 +176,8 @@ class LanBattleScreen : Screen {
                             } else {
                                 myHp = clientHp
                                 enemyHp = hostHp
-                                turn = if (hostTurn == 1) 2 else 1
+                                // turn conserva el turno del anfitrión: 1 = host, 2 = cliente.
+                                turn = hostTurn
                             }
                             gameStarted = true
                             status.setText(if (myHp <= 0 || enemyHp <= 0) "¡Combate terminado!" else "Conexión LAN activa")
@@ -268,7 +271,9 @@ class LanBattleScreen : Screen {
     override fun resize(width: Int, height: Int) { stage.viewport.update(width, height, true) }
     override fun pause() {}
     override fun resume() {}
-    override fun hide() {}
+    override fun hide() {
+        if (Gdx.input.inputProcessor === stage) Gdx.input.inputProcessor = null
+    }
     override fun dispose() {
         closed.set(true)
         try { socket?.close() } catch (_: Exception) {}
