@@ -358,15 +358,15 @@ path: SSTOP</property>
     <property name="CutSceneComponent">triggerID: 494,
 people: 
 [
-&quot;A, true, 1, -1, 0&quot;,
-&quot;B, true, 2, 1, 0&quot;
+&quot;Ilan, true, 1, -1, 0&quot;,
+&quot;Darek, true, 2, 1, 0&quot;
 ]
 actions:
 [
-&quot;A,say(25_16_0)&quot;,
-&quot;B,say(25_17_0)&quot;,
-&quot;A,say(25_16_1)&quot;,
-&quot;B,say(25_17_1)&quot;
+&quot;Ilan,say(25_16_0)&quot;,
+&quot;Darek,say(25_17_0)&quot;,
+&quot;Ilan,say(25_16_1)&quot;,
+&quot;Darek,say(25_17_1)&quot;
 ]</property>
    </properties>
   </object>
