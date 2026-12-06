@@ -32,12 +32,6 @@ class GuardianMonsters : Game()
         }
     }
 
-    override fun pause() {
-        // Save the active character even if an inventory or other secondary screen is open.
-        SaveGameManager.saveActiveGame()
-        super.pause()
-    }
-
     override fun dispose() {
 
         Services.UI().dispose()
