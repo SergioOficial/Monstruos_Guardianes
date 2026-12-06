@@ -41,7 +41,7 @@ class ConversationWidget(skin: Skin = Services.UI().defaultSkin) : Group()
         )
         nameBGImg = makeImage(
             skin["label-bg-paper-sand"],
-            Scene2DLayout(184f, 22f, panelX + 8f, 88f),
+            Scene2DLayout(240f, 22f, panelX + 8f, 88f),
             this
         )
 
@@ -67,7 +67,7 @@ class ConversationWidget(skin: Skin = Services.UI().defaultSkin) : Group()
             style = skin["default"],
             text = "",
             layout = LabelLayout(
-                168f, 16f,
+                224f, 16f,
                 panelX + 16f, 91f,
                 Align.topLeft, Align.topLeft
             ),
@@ -82,7 +82,7 @@ class ConversationWidget(skin: Skin = Services.UI().defaultSkin) : Group()
     {
         currentSection = -1
         textSections = paginateSections(mainText)
-        conversationTitleLabel.txt = title.take(28)
+        conversationTitleLabel.txt = title.take(26)
 
         nameBGImg.isVisible = title.isNotBlank()
         conversationTitleLabel.isVisible = title.isNotBlank()
