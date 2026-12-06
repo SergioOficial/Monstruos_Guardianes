@@ -226,6 +226,8 @@ class HUD
         menuButtons.isVisible = false
         // Keep B visible so the player can close the conversation at any time.
         cButton.isVisible = false
+        // Keep the custom movement pad underneath the dialogue instead of covering its text.
+        dPad.isVisible = false
 
         // Retrieve and set conversation content
         // A missing translation must never crash the game or close the world screen.
@@ -265,6 +267,7 @@ class HUD
 
         bButton.isVisible = true
         cButton.isVisible = true
+        dPad.isVisible = true
 
         // Cut-scene speakers may not have an InputComponent.
         interactionGameObject?.get<InputComponent>()?.talking = false
