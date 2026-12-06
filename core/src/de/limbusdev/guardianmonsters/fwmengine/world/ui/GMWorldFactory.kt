@@ -91,5 +91,15 @@ internal object GMWorldFactory
             bButton.replaceOnButtonClick(onBButton)
             return bButton
         }
+
+        /** Third PSP-style action key: opens the Guardian team and inventory. */
+        fun createCButton(onCButton: () -> Unit) : TextButton
+        {
+            val cButton = TextButton("C", skin, "button-64x24")
+            cButton.setSize(40f, 40f)
+            cButton.setPosition(SCREEN_WIDTH - 100f, 8f, Align.bottomRight)
+            cButton.replaceOnButtonClick(onCButton)
+            return cButton
+        }
     }
 }
