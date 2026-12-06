@@ -141,15 +141,15 @@ class MainMenuScreen : Screen
         val buttonGuide = TextButton("CÓMO JUGAR", skin, "button-96x32")
         buttonGuide.replaceOnButtonClick {
             val guideText = Label(
-                "¡Bienvenido a Monstruos Guardianes!\n\\n" +
-                "MOVIMIENTO\\nUsa la cruceta de la izquierda para caminar.\\n\\n" +
-                "BOTONES\\nA: hablar, examinar y avanzar los diálogos.\\n" +
-                "B: cerrar el diálogo.\\n" +
-                "C: abrir el equipo y el inventario.\\n\\n" +
-                "AVENTURA\\nHabla con los personajes, lee los letreros y busca pistas. " +
+                "¡Bienvenido a Monstruos Guardianes!\n\n" +
+                "MOVIMIENTO\nUsa la cruceta de la izquierda para caminar.\n\n" +
+                "BOTONES\nA: hablar, examinar y avanzar los diálogos.\n" +
+                "B: cerrar el diálogo.\n" +
+                "C: abrir el equipo y el inventario.\n\n" +
+                "AVENTURA\nHabla con los personajes, lee los letreros y busca pistas. " +
                 "Pisa interruptores y empuja cajas para abrir caminos. " +
-                "Forma tu equipo de Guardianes y aprovecha sus habilidades en combate.\\n\\n" +
-                "PARTIDA\\nUsa GUARDAR en el menú y CONTINUAR para recuperar tu progreso.",
+                "Forma tu equipo de Guardianes y aprovecha sus habilidades en combate.\n\n" +
+                "PARTIDA\nUsa GUARDAR en el menú y CONTINUAR para recuperar tu progreso.",
                 skin
             )
             guideText.setWrap(true)
