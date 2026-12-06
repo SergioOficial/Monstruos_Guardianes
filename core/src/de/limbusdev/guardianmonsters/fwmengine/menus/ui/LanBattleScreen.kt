@@ -42,11 +42,11 @@ class LanBattleScreen : Screen {
         cursor = skin.getDrawable("black")
         selection = skin.getDrawable("black")
     })
-    private val attackButton = TextButton("ATACAR", skin)
-    private val defendButton = TextButton("DEFENDER", skin)
-    private val hostButton = TextButton("CREAR PARTIDA", skin)
-    private val joinButton = TextButton("UNIRSE", skin)
-    private val backButton = TextButton("VOLVER", skin)
+    private val attackButton = TextButton("ATACAR", skin, "button-96x32")
+    private val defendButton = TextButton("DEFENDER", skin, "button-96x32")
+    private val hostButton = TextButton("CREAR PARTIDA", skin, "button-96x32")
+    private val joinButton = TextButton("UNIRSE", skin, "button-96x32")
+    private val backButton = TextButton("VOLVER", skin, "button-96x32")
 
     @Volatile private var socket: Socket? = null
     @Volatile private var server: ServerSocket? = null
