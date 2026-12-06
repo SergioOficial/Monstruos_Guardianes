@@ -73,7 +73,7 @@ def main():
                     continue
                 target_ids = set()
                 for target in maps[target_map].findall(".//object"):
-                    if target.get("name") == "warpTarget":
+                    if target.get("name") in ("warpTarget", "startField"):
                         value = properties(target).get("WarpTargetComponent", "")
                         target_match = TARGET_RE.match(value)
                         if target_match:
