@@ -1,0 +1,277 @@
+package de.limbusdev.guardianmonsters.fwmengine.menus.ui
+
+import com.badlogic.gdx.Gdx
+import com.badlogic.gdx.Screen
+import com.badlogic.gdx.graphics.GL20
+import com.badlogic.gdx.scenes.scene2d.Stage
+import com.badlogic.gdx.scenes.scene2d.ui.Label
+import com.badlogic.gdx.scenes.scene2d.ui.Skin
+import com.badlogic.gdx.scenes.scene2d.ui.Table
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton
+import com.badlogic.gdx.scenes.scene2d.ui.TextField
+import com.badlogic.gdx.utils.Align
+import com.badlogic.gdx.utils.viewport.FitViewport
+import de.limbusdev.guardianmonsters.Constant
+import de.limbusdev.guardianmonsters.services.Services
+import java.io.BufferedReader
+import java.io.InputStreamReader
+import java.io.PrintWriter
+import java.net.Inet4Address
+import java.net.NetworkInterface
+import java.net.ServerSocket
+import java.net.Socket
+import java.util.concurrent.atomic.AtomicBoolean
+
+/**
+ * Two-player turn-based LAN duel. Both devices must be connected to the same Wi-Fi
+ * network or to one device's hotspot. The host listens on TCP port 47821.
+ */
+class LanBattleScreen : Screen {
+    private val stage = Stage(FitViewport(Constant.WIDTHf, Constant.HEIGHTf))
+    private val skin: Skin = Services.UI().defaultSkin
+    private val status = Label("Conecta dos dispositivos a la misma red Wi-Fi.", skin)
+    private val address = Label("", skin)
+    private val hpLabel = Label("Tu equipo: 100 HP     Rival: 100 HP", skin)
+    private val turnLabel = Label("Esperando partida", skin)
+    private val ipField = TextField("", skin)
+    private val attackButton = TextButton("ATACAR", skin)
+    private val defendButton = TextButton("DEFENDER", skin)
+    private val hostButton = TextButton("CREAR PARTIDA", skin)
+    private val joinButton = TextButton("UNIRSE", skin)
+    private val backButton = TextButton("VOLVER", skin)
+
+    @Volatile private var socket: Socket? = null
+    @Volatile private var server: ServerSocket? = null
+    @Volatile private var writer: PrintWriter? = null
+    private val closed = AtomicBoolean(false)
+    private var isHost = false
+    private var myHp = 100
+    private var enemyHp = 100
+    private var turn = 1
+    private var defending = false
+    private var gameStarted = false
+
+    init {
+        val root = Table()
+        root.setFillParent(true)
+        root.pad(12f)
+        root.defaults().pad(4f)
+        val title = Label("ARENA LAN · DUELO DE GUARDIANES", skin)
+        title.setAlignment(Align.center)
+        root.add(title).colspan(2).expandX().fillX().padBottom(12f)
+        root.row()
+        root.add(status).colspan(2).expandX().fillX().center()
+        root.row()
+        root.add(address).colspan(2).expandX().fillX().center()
+        root.row()
+        root.add(hostButton).width(180f).height(38f)
+        root.add(joinButton).width(180f).height(38f)
+        root.row()
+        ipField.messageText = "IP del jugador que creó la sala"
+        root.add(ipField).colspan(2).width(300f).height(36f)
+        root.row()
+        root.add(hpLabel).colspan(2).expandX().fillX().center().padTop(10f)
+        root.row()
+        root.add(turnLabel).colspan(2).expandX().fillX().center()
+        root.row()
+        root.add(attackButton).width(150f).height(42f)
+        root.add(defendButton).width(150f).height(42f)
+        root.row()
+        root.add(backButton).colspan(2).width(150f).height(36f).padTop(10f)
+        stage.addActor(root)
+
+        hostButton.addListener(click { hostGame() })
+        joinButton.addListener(click { joinGame() })
+        attackButton.addListener(click { performAction("ATTACK") })
+        defendButton.addListener(click { performAction("DEFEND") })
+        backButton.addListener(click { Services.ScreenManager().popScreen() })
+        updateUi()
+    }
+
+    private fun click(action: () -> Unit) = object : com.badlogic.gdx.scenes.scene2d.utils.ClickListener() {
+        override fun clicked(event: com.badlogic.gdx.scenes.scene2d.InputEvent?, x: Float, y: Float) = action()
+    }
+
+    private fun hostGame() {
+        if (gameStarted || server != null) return
+        isHost = true
+        status.setText("Creando sala… espera al otro jugador.")
+        address.setText("Tu IP: ${localIp()}  ·  Puerto 47821")
+        hostButton.isDisabled = true
+        joinButton.isDisabled = true
+        Thread({
+            try {
+                val listener = ServerSocket(47821)
+                server = listener
+                val client = listener.accept()
+                socket = client
+                writer = PrintWriter(client.getOutputStream(), true)
+                gameStarted = true
+                sendState()
+                Gdx.app.postRunnable {
+                    status.setText("¡Rival conectado!")
+                    updateUi()
+                }
+                listen(client)
+            } catch (e: Exception) {
+                if (!closed.get()) Gdx.app.postRunnable {
+                    status.setText("No se pudo crear la sala: ${e.message ?: "error de red"}")
+                    hostButton.isDisabled = false
+                    joinButton.isDisabled = false
+                }
+            }
+        }, "lan-host").start()
+    }
+
+    private fun joinGame() {
+        if (gameStarted || socket != null) return
+        val ip = ipField.text.trim()
+        if (ip.isEmpty()) {
+            status.setText("Escribe la IP que aparece en el móvil anfitrión.")
+            return
+        }
+        status.setText("Conectando con $ip…")
+        hostButton.isDisabled = true
+        joinButton.isDisabled = true
+        Thread({
+            try {
+                val client = Socket(ip, 47821)
+                socket = client
+                writer = PrintWriter(client.getOutputStream(), true)
+                gameStarted = true
+                Gdx.app.postRunnable {
+                    status.setText("Conectado. Esperando el turno…")
+                    updateUi()
+                }
+                listen(client)
+            } catch (e: Exception) {
+                if (!closed.get()) Gdx.app.postRunnable {
+                    status.setText("No se pudo conectar. Comprueba la IP y la misma Wi-Fi.")
+                    hostButton.isDisabled = false
+                    joinButton.isDisabled = false
+                }
+            }
+        }, "lan-client").start()
+    }
+
+    private fun listen(client: Socket) {
+        try {
+            val reader = BufferedReader(InputStreamReader(client.getInputStream()))
+            while (!closed.get()) {
+                val line = reader.readLine() ?: break
+                if (line.startsWith("STATE|")) {
+                    val parts = line.split("|")
+                    if (parts.size == 4) {
+                        val hostHp = parts[1].toIntOrNull() ?: continue
+                        val clientHp = parts[2].toIntOrNull() ?: continue
+                        val hostTurn = parts[3].toIntOrNull() ?: continue
+                        Gdx.app.postRunnable {
+                            if (isHost) {
+                                myHp = hostHp
+                                enemyHp = clientHp
+                                turn = hostTurn
+                            } else {
+                                myHp = clientHp
+                                enemyHp = hostHp
+                                turn = if (hostTurn == 1) 2 else 1
+                            }
+                            gameStarted = true
+                            status.setText(if (myHp <= 0 || enemyHp <= 0) "¡Combate terminado!" else "Conexión LAN activa")
+                            updateUi()
+                        }
+                    }
+                } else if (line == "ATTACK" || line == "DEFEND") {
+                    Gdx.app.postRunnable { receiveAction(line) }
+                }
+            }
+            if (!closed.get()) Gdx.app.postRunnable {
+                status.setText("Se perdió la conexión con el rival.")
+                gameStarted = false
+                updateUi()
+            }
+        } catch (_: Exception) {
+            if (!closed.get()) Gdx.app.postRunnable {
+                status.setText("Conexión interrumpida.")
+                gameStarted = false
+                updateUi()
+            }
+        }
+    }
+
+    private fun performAction(action: String) {
+        if (!gameStarted || myHp <= 0 || enemyHp <= 0) return
+        val myTurn = if (isHost) turn == 1 else turn == 2
+        if (!myTurn) return
+        if (action == "ATTACK") {
+            enemyHp = (enemyHp - if (defending) 8 else 15).coerceAtLeast(0)
+            defending = false
+            turn = if (isHost) 2 else 1
+            if (isHost) sendState() else writer?.println("ATTACK")
+        } else {
+            defending = true
+            turn = if (isHost) 2 else 1
+            if (isHost) sendState() else writer?.println("DEFEND")
+        }
+        updateUi()
+        if (enemyHp == 0) status.setText("¡Victoria! Has ganado el duelo.")
+    }
+
+    private fun receiveAction(action: String) {
+        if (!isHost || turn != 2 || myHp <= 0 || enemyHp <= 0) return
+        if (action == "ATTACK") myHp = (myHp - if (defending) 8 else 15).coerceAtLeast(0)
+        if (action == "DEFEND") defending = true
+        if (action == "ATTACK") defending = false
+        turn = 1
+        sendState()
+        updateUi()
+        if (myHp == 0) status.setText("Has perdido el duelo.")
+    }
+
+    private fun sendState() {
+        writer?.println("STATE|$myHp|$enemyHp|$turn")
+    }
+
+    private fun updateUi() {
+        hpLabel.setText("Tu equipo: $myHp HP     Rival: $enemyHp HP")
+        val myTurn = gameStarted && if (isHost) turn == 1 else turn == 2
+        turnLabel.setText(
+            when {
+                myHp <= 0 -> "Derrota"
+                enemyHp <= 0 -> "Victoria"
+                !gameStarted -> "Esperando partida"
+                myTurn -> "¡Tu turno!"
+                else -> "Turno del rival"
+            }
+        )
+        attackButton.isDisabled = !myTurn || myHp <= 0 || enemyHp <= 0
+        defendButton.isDisabled = !myTurn || myHp <= 0 || enemyHp <= 0
+    }
+
+    private fun localIp(): String {
+        return try {
+            NetworkInterface.getNetworkInterfaces().toList()
+                .flatMap { it.inetAddresses.toList() }
+                .filterIsInstance<Inet4Address>()
+                .firstOrNull { !it.isLoopbackAddress && it.isSiteLocalAddress }
+                ?.hostAddress ?: "No disponible"
+        } catch (_: Exception) { "No disponible" }
+    }
+
+    override fun show() { Gdx.input.inputProcessor = stage }
+    override fun render(delta: Float) {
+        Gdx.gl.glClearColor(0.035f, 0.045f, 0.09f, 1f)
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
+        stage.act(delta)
+        stage.draw()
+    }
+    override fun resize(width: Int, height: Int) { stage.viewport.update(width, height, true) }
+    override fun pause() {}
+    override fun resume() {}
+    override fun hide() {}
+    override fun dispose() {
+        closed.set(true)
+        try { socket?.close() } catch (_: Exception) {}
+        try { server?.close() } catch (_: Exception) {}
+        stage.dispose()
+    }
+}
