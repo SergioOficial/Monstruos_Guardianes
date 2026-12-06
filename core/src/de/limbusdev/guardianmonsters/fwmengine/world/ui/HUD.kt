@@ -309,6 +309,14 @@ class HUD
 
     private fun onShowInventoryButton()
     {
+        if (heroTeam.size == 0)
+        {
+            val dialog = Dialog("EQUIPO", Services.UI().defaultSkin)
+            dialog.text("Todavía no tienes un Guardián. Habla con tus padres y regresa con el tío Fir para recibir a Fordin.")
+            dialog.button("ENTENDIDO")
+            dialog.show(stage)
+            return
+        }
         Services.ScreenManager().pushScreen(InventoryScreen(heroTeam, heroInventory))
     }
 
