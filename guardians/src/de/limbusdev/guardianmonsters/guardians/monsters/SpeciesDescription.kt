@@ -35,7 +35,8 @@ class SpeciesDescription
         val bodyType: BodyEquipment.Type = BodyEquipment.Type.ARMOR,
         val handType: HandEquipment.Type = HandEquipment.Type.BRACELET,
         val footType: FootEquipment.Type = FootEquipment.Type.HORSESHOE,
-        val metaForms: ArrayMap<Int, MetaForm> = ArrayMap()
+        val metaForms: ArrayMap<Int, MetaForm> = ArrayMap(),
+        val rank: GuardianRank = GuardianRank.COMMON
 ) {
     class MetaForm
     (
