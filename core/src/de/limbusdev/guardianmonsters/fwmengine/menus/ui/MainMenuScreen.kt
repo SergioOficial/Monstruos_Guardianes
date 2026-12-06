@@ -150,7 +150,8 @@ class MainMenuScreen : Screen
             "BOTONES\nA: hablar, examinar y avanzar diálogos.  B: cerrar diálogos.  C: abrir equipo e inventario.\n\n" +
             "AVENTURA\nHabla con los habitantes, lee letreros, busca pistas, pisa interruptores y empuja cajas.\n\n" +
             "TU PRIMER GUARDIÁN\nHabla con tus padres y vuelve con el tío Fir. Él te entregará a Fordin antes de la ceremonia en la Catedral.\n\n" +
-            "PARTIDA\nUsa GUARDAR en el menú y CONTINUAR desde el menú principal.",
+            "PERSONAJES\nPuedes crear hasta cuatro personajes. Cada casilla tiene su propia historia, apariencia y Guardianes.\n\n" +
+            "PARTIDA\nEl progreso se guarda automáticamente mientras juegas y al salir o pausar. No necesitas pulsar GUARDAR.",
             skin,
             "default-white"
         )
