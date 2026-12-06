@@ -111,14 +111,19 @@ class CharacterSelectScreen(private val lanMode: Boolean) : Screen {
         profile = SaveGameManager.getProfile(slot)
         nameField.text = profile.playerName
         val exists = SaveGameManager.hasSlotSave(slot)
-        detail.setText(if (exists) "CASILLA ${slot + 1} · PARTIDA GUARDADA" else "CASILLA ${slot + 1} · PERSONAJE NUEVO")
+        val guardianCount = if (exists) SaveGameManager.getCurrentGameState().team.size else 0
+        detail.setText(
+            if (exists && lanMode && guardianCount == 0) "CASILLA ${slot + 1} · AÚN SIN GUARDIANES"
+            else if (exists) "CASILLA ${slot + 1} · PARTIDA GUARDADA"
+            else "CASILLA ${slot + 1} · PERSONAJE NUEVO"
+        )
         slotButtons.forEachIndexed { index, button ->
             val p = SaveGameManager.getProfile(index)
             button.setText("${index + 1}: ${if (SaveGameManager.hasSlotSave(index)) p.playerName else "VACÍA"}")
             button.isChecked = index == slot
         }
         startButton.setText(if (lanMode) "ELEGIR PARA LAN" else if (exists) "CONTINUAR" else "INICIAR HISTORIA")
-        startButton.isDisabled = lanMode && !exists
+        startButton.isDisabled = lanMode && (!exists || guardianCount == 0)
         refreshAppearance()
     }
 
