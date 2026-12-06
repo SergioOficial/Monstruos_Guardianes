@@ -52,15 +52,15 @@ class ConversationWidget(skin: Skin = Services.UI().defaultSkin) : Group()
             style = skin["default"],
             text = "",
             layout = LabelLayout(
-                panelWidth - 32f, 66f,
-                panelX + 16f, 12f,
-                Align.topLeft, Align.topLeft, true
+                panelWidth - 32f, 58f,
+                panelX + 16f, 16f,
+                Align.bottomLeft, Align.topLeft, true
             ),
             parent = this
         ).apply {
             setWrap(true)
             setAlignment(Align.topLeft)
-            setFontScale(0.9f)
+            setFontScale(1.05f)
         }
 
         conversationTitleLabel = makeLabel(
@@ -69,11 +69,11 @@ class ConversationWidget(skin: Skin = Services.UI().defaultSkin) : Group()
             layout = LabelLayout(
                 224f, 16f,
                 panelX + 16f, 91f,
-                Align.topLeft, Align.topLeft
+                Align.bottomLeft, Align.topLeft
             ),
             parent = this
         ).apply {
-            setFontScale(0.9f)
+            setFontScale(1.0f)
             setAlignment(Align.left)
         }
     }
@@ -97,7 +97,7 @@ class ConversationWidget(skin: Skin = Services.UI().defaultSkin) : Group()
     private fun paginateSections(text: String): List<String>
     {
         val pages = mutableListOf<String>()
-        val maxCharacters = 150
+        val maxCharacters = 110
 
         text.split("|").forEach { section ->
             val words = section.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
