@@ -2,20 +2,15 @@ package de.limbusdev.guardianmonsters.fwmengine.managers
 
 import com.badlogic.ashley.core.Engine
 import com.badlogic.ashley.core.Entity
-import com.badlogic.ashley.core.EntitySystem
-import com.badlogic.ashley.core.Family
-import com.badlogic.ashley.utils.ImmutableArray
 import com.badlogic.gdx.Gdx
 import com.esotericsoftware.kryo.Kryo
 import com.esotericsoftware.kryo.io.Input
 import com.esotericsoftware.kryo.io.Output
-
 import de.limbusdev.guardianmonsters.Constant
+import de.limbusdev.guardianmonsters.CoreSL
+import de.limbusdev.guardianmonsters.fwmengine.player.PlayerAppearance
 import de.limbusdev.guardianmonsters.fwmengine.world.ecs.GameArea
-import de.limbusdev.guardianmonsters.fwmengine.world.ecs.components.GuardoSphereComponent
-import de.limbusdev.guardianmonsters.fwmengine.world.ecs.components.Transform
-import de.limbusdev.guardianmonsters.fwmengine.world.ecs.components.SaveGameComponent
-import de.limbusdev.guardianmonsters.fwmengine.world.ecs.components.TeamComponent
+import de.limbusdev.guardianmonsters.fwmengine.world.ecs.components.*
 import de.limbusdev.guardianmonsters.guardians.GuardiansServiceLocator
 import de.limbusdev.guardianmonsters.guardians.items.Inventory
 import de.limbusdev.guardianmonsters.guardians.monsters.GuardoSphere
@@ -24,176 +19,166 @@ import de.limbusdev.guardianmonsters.model.gamestate.SerializableGameState
 import de.limbusdev.guardianmonsters.utils.getComponent
 import de.limbusdev.utils.logDebug
 
+class SaveGameManager {
+    private var gameArea: GameArea? = null
 
-/**
- * @author Georg Eckert 2017
- */
-class SaveGameManager
-{
-    // --------------------------------------------------------------------------------------------- PROPERTIES
-    private lateinit var savableEntities: ImmutableArray<Entity>
-    private lateinit var gameArea: GameArea
+    constructor() { getCurrentGameState() }
+    constructor(gameArea: GameArea) { this.gameArea = gameArea; activeMapId = gameArea.areaID }
 
+    fun addedToEngine(engine: Engine) {}
 
-    // --------------------------------------------------------------------------------------------- CONSTRUCTORS
-    constructor() : super()
-    {
-        getCurrentGameState()
+    fun update(deltaTime: Float) {}
+
+    fun saveGame() {
+        gameArea?.let { activeMapId = it.areaID }
+        saveActiveGame()
     }
 
-    constructor(gameArea: GameArea) : super()
-    {
-        this.gameArea = gameArea
-    }
-
-
-    // --------------------------------------------------------------------------------------------- METHODS
-    fun addedToEngine(engine: Engine)
-    {
-        // TODO
-//        val saveGameComps = Family.all(
-//                SaveGameComponent::class.java,
-//                TeamComponent::class.java).get()
-//
-//        return // TODO
-//        savableEntities = engine.getEntitiesFor(saveGameComps)
-//        val firstEntity = savableEntities.first()
-//
-//        gameState = firstEntity.getComponent<SaveGameComponent>()!!.gameState
-//        getCurrentGameState().map = gameArea.areaID
-//        getCurrentGameState().team = firstEntity.getComponent<TeamComponent>()!!.team.copy()
-//        getCurrentGameState().guardoSphere = firstEntity.getComponent<GuardoSphereComponent>()!!.guardoSphere.copy()
-//
-//        logDebug(TAG) { savableEntities.toString() }
-//        logDebug(TAG) { savableEntities.first().toString() }
-//        logDebug(TAG) { getCurrentGameState().guardoSphere.toString() }
-//
-//        val posComp = firstEntity.getComponent<Transform>()!!
-//
-//        getCurrentGameState().gridx = posComp.onGrid.x
-//        getCurrentGameState().gridy = posComp.onGrid.y
-    }
-
-    /**
-     * Updates the savable data
-     * @param deltaTime
-     */
-    fun update(deltaTime: Float)
-    {
-        // TODO
-//        return // TODO
-//        for (entity in savableEntities)
-//        {
-//            val position = entity.getComponent<Transform>()!!
-//            val saveGame = entity.getComponent<SaveGameComponent>()!!
-//            saveGame.gameState.gridx = position.onGrid.x
-//            saveGame.gameState.gridy = position.onGrid.y
-//        }
-    }
-
-    /**
-     * Serializes the current save game object with Kryo and writes it to a file in binary format
-     */
-    fun saveGame()
-    {
-        val kryo = Kryo()
-        KryoSerializer.addLibGdxSerializers(kryo)
-        try
-        {
-            val state = SerializableGameState(gameState!!)
-            val handle = Gdx.files.local("gamestate/gamestate0.sav")
-            val output = Output(handle.write(false))
-            kryo.writeObject(output, state)
-            output.close()
-        }
-        catch (e: Exception) { e.printStackTrace() }
-
-        logDebug(TAG) { gameState!!.toString() }
-    }
-
-    companion object
-    {
-
+    companion object {
         private const val TAG = "SaveGameManager"
+        private const val SLOT_COUNT = 4
         private var gameState: GameState? = null
+        private var activeSlot: Int = 0
+        private var activeMapId: Int = Constant.startMap
 
-        fun getCurrentGameState() : GameState
-        {
-            if(gameState == null) { gameState = loadSaveGame() }
-            return gameState!!
+        private fun savePath(slot: Int = activeSlot) = "gamestate/slot$slot.sav"
+        private fun prefs() = Gdx.app.getPreferences("MonstruosGuardianesProfiles")
+
+        fun activeSlot(): Int = activeSlot
+        fun activeMap(): Int = activeMapId
+
+        fun selectSlot(slot: Int) {
+            require(slot in 0 until SLOT_COUNT)
+            activeSlot = slot
+            gameState = null
+            getCurrentGameState()
         }
 
-        fun newSaveGame(): GameState
-        {
-            val items = GuardiansServiceLocator.items
+        fun hasSlotSave(slot: Int): Boolean =
+            slot in 0 until SLOT_COUNT && Gdx.files.local(savePath(slot)).exists()
 
-            // Inventory
+        fun doesGameSaveExist() = hasSlotSave(activeSlot)
+
+        fun getProfile(slot: Int = activeSlot): PlayerAppearance {
+            val p = prefs()
+            val prefix = "slot$slot."
+            return PlayerAppearance(
+                p.getString(prefix + "name", "Aventurero"),
+                p.getInteger(prefix + "hair", 0),
+                p.getInteger(prefix + "clothes", 0),
+                p.getInteger(prefix + "skin", 0)
+            ).normalized()
+        }
+
+        fun saveProfile(profile: PlayerAppearance, slot: Int = activeSlot) {
+            if (slot !in 0 until SLOT_COUNT) return
+            val normalized = profile.normalized()
+            val p = prefs()
+            val prefix = "slot$slot."
+            p.putString(prefix + "name", normalized.playerName)
+            p.putInteger(prefix + "hair", normalized.hairStyle)
+            p.putInteger(prefix + "clothes", normalized.clothesStyle)
+            p.putInteger(prefix + "skin", normalized.skinTone)
+            p.flush()
+        }
+
+        fun getActiveProfile(): PlayerAppearance = getProfile(activeSlot)
+
+        fun setCheckpoint(id: Int, enabled: Boolean = true) {
+            val p = prefs()
+            val key = "slot$activeSlot.checkpoint.$id"
+            p.putBoolean(key, enabled)
+            p.flush()
+        }
+
+        fun isCheckpointEnabled(id: Int): Boolean =
+            prefs().getBoolean("slot$activeSlot.checkpoint.$id", false)
+
+        fun newSaveGame(slot: Int = activeSlot): GameState {
+            selectSlot(slot)
+            val items = GuardiansServiceLocator.items
             val inventory = Inventory()
-            inventory.putIntoInventory(items.getItem("bread"))
-            inventory.putIntoInventory(items.getItem("bread"))
-            inventory.putIntoInventory(items.getItem("bread"))
-            inventory.putIntoInventory(items.getItem("bread"))
-            inventory.putIntoInventory(items.getItem("potion-blue"))
-            inventory.putIntoInventory(items.getItem("potion-blue"))
-            inventory.putIntoInventory(items.getItem("potion-blue"))
+            repeat(4) { inventory.putIntoInventory(items.getItem("bread")) }
+            repeat(3) { inventory.putIntoInventory(items.getItem("potion-blue")) }
             inventory.putIntoInventory(items.getItem("angel-tear"))
             inventory.putIntoInventory(items.getItem("sword-wood"))
             inventory.putIntoInventory(items.getItem("claws-wood"))
-
-            // El primer Guardián se entrega durante la ceremonia con el tío Fir.
-            // El jugador comienza sin Guardianes y lo recibe al completar la introducción.
             val team = TeamComponent()
-
-            gameState = GameState(
-
-                    Constant.startMap,
-                    Constant.startX,
-                    Constant.startY,
-                    1, 1,
-                    team.team,
-                    inventory,
-                    GuardoSphere()
-            )
-
+            gameState = GameState(Constant.startMap, Constant.startX, Constant.startY,
+                1, 1, team.team, inventory, GuardoSphere())
+            activeMapId = Constant.startMap
+            for (id in 1..32) setCheckpoint(id, false)
+            persistState()
             return gameState!!
         }
 
-        /**
-         * Loads the most recent game save file from internal storage and parses it into a gamestate obj
-         * @return
-         */
-        fun loadSaveGame(): GameState
-        {
+        fun getCurrentGameState(): GameState {
+            if (gameState == null) gameState = loadSaveGame()
+            return gameState!!
+        }
+
+        fun loadSaveGame(): GameState {
             val kryo = Kryo()
             KryoSerializer.addLibGdxSerializers(kryo)
-
-            if (doesGameSaveExist())
-            {
-                try
-                {
-                    val handle = Gdx.files.local("gamestate/gamestate0.sav")
-                    val input = Input(handle.read())
-                    val state = kryo.readObject(input, SerializableGameState::class.java)
-                    gameState = SerializableGameState.deserialize(state)
-                    println(gameState!!.toString())
-                    input.close()
-                }
-                catch (e: Exception)
-                {
+            if (hasSlotSave(activeSlot)) {
+                try {
+                    val handle = Gdx.files.local(savePath())
+                    Input(handle.read()).use { input ->
+                        val state = kryo.readObject(input, SerializableGameState::class.java)
+                        gameState = SerializableGameState.deserialize(state)
+                    }
+                } catch (e: Exception) {
                     e.printStackTrace()
-                    // Un archivo de guardado dañado no debe impedir volver a entrar al juego.
-                    gameState = newSaveGame()
+                    gameState = createFreshState()
+                    persistState()
                 }
+            } else {
+                gameState = createFreshState()
             }
-            else { newSaveGame() }
-
+            activeMapId = gameState!!.map
             return gameState!!
         }
 
-        /**
-         * Searches for game state files in the internal storage
-         * @return
-         */
-        fun doesGameSaveExist() = Gdx.files.local("gamestate/gamestate0.sav").exists()
+        private fun createFreshState(): GameState {
+            val items = GuardiansServiceLocator.items
+            val inventory = Inventory()
+            repeat(4) { inventory.putIntoInventory(items.getItem("bread")) }
+            repeat(3) { inventory.putIntoInventory(items.getItem("potion-blue")) }
+            inventory.putIntoInventory(items.getItem("angel-tear"))
+            inventory.putIntoInventory(items.getItem("sword-wood"))
+            inventory.putIntoInventory(items.getItem("claws-wood"))
+            return GameState(Constant.startMap, Constant.startX, Constant.startY, 1, 1,
+                TeamComponent().team, inventory, GuardoSphere())
+        }
+
+        fun saveActiveGame() {
+            try {
+                val hero = CoreSL.world.hero
+                val state = getCurrentGameState()
+                state.gridx = hero.transform.onGrid.x
+                state.gridy = hero.transform.onGrid.y
+                state.map = activeMapId
+                hero.get<TeamComponent>()?.let { state.team = it.team }
+                hero.get<InventoryComponent>()?.let { state.inventory = it.inventory }
+                hero.get<GuardoSphereComponent>()?.let { state.guardoSphere = it.guardoSphere }
+                gameState = state
+                persistState()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+
+        private fun persistState() {
+            val state = gameState ?: return
+            try {
+                val kryo = Kryo()
+                KryoSerializer.addLibGdxSerializers(kryo)
+                val handle = Gdx.files.local(savePath())
+                handle.parent().mkdirs()
+                Output(handle.write(false)).use { output ->
+                    kryo.writeObject(output, SerializableGameState(state))
+                }
+            } catch (e: Exception) { e.printStackTrace() }
+        }
     }
 }
