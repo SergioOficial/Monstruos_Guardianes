@@ -33,7 +33,15 @@ class LanBattleScreen : Screen {
     private val address = Label("", skin)
     private val hpLabel = Label("Tu equipo: 100 HP     Rival: 100 HP", skin)
     private val turnLabel = Label("Esperando partida", skin)
-    private val ipField = TextField("", skin)
+    // The default skin has no registered TextFieldStyle. Build one from
+    // drawables/fonts that are already present so opening LAN never crashes.
+    private val ipField = TextField("", TextField.TextFieldStyle().apply {
+        font = skin.getFont("font16")
+        fontColor = com.badlogic.gdx.graphics.Color.WHITE
+        background = skin.getDrawable("black")
+        cursor = skin.getDrawable("black")
+        selection = skin.getDrawable("black")
+    })
     private val attackButton = TextButton("ATACAR", skin)
     private val defendButton = TextButton("DEFENDER", skin)
     private val hostButton = TextButton("CREAR PARTIDA", skin)
