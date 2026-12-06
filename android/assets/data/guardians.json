@@ -2,334 +2,822 @@
   "guardians": [
     {
       "id": 1,
-      "metamorphosisNodes": [91,92],
+      "metamorphosisNodes": [
+        91,
+        92
+      ],
       "abilities": [
-        {"abilityID": 2, "element": "none", "abilityPos": 0},
-        {"abilityID": 1, "element": "earth", "abilityPos": 5},
-        {"abilityID": 2, "element": "earth", "abilityPos": 13},
-        {"abilityID": 3, "element": "earth", "abilityPos": 11},
-        {"abilityID": 4, "element": "earth", "abilityPos": 15},
-        {"abilityID": 5, "element": "none", "abilityPos": 20},
-        {"abilityID": 3, "element": "none", "abilityPos": 30},
-        {"abilityID": 4, "element": "none", "abilityPos": 35}
+        {
+          "abilityID": 2,
+          "element": "none",
+          "abilityPos": 0
+        },
+        {
+          "abilityID": 1,
+          "element": "earth",
+          "abilityPos": 5
+        },
+        {
+          "abilityID": 2,
+          "element": "earth",
+          "abilityPos": 13
+        },
+        {
+          "abilityID": 3,
+          "element": "earth",
+          "abilityPos": 11
+        },
+        {
+          "abilityID": 4,
+          "element": "earth",
+          "abilityPos": 15
+        },
+        {
+          "abilityID": 5,
+          "element": "none",
+          "abilityPos": 20
+        },
+        {
+          "abilityID": 3,
+          "element": "none",
+          "abilityPos": 30
+        },
+        {
+          "abilityID": 4,
+          "element": "none",
+          "abilityPos": 35
+        }
       ],
       "basestats": {
-        "hp": 300, "mp": 50, "speed": 10, "pstr": 10, "pdef": 10, "mstr": 10, "mdef": 10
+        "hp": 300,
+        "mp": 50,
+        "speed": 10,
+        "pstr": 10,
+        "pdef": 10,
+        "mstr": 10,
+        "mdef": 10
       },
       "equipmentCompatibility": {
-        "head": "bridle", "hands": "claws", "body": "barding", "feet": "shinprotection"
+        "head": "bridle",
+        "hands": "claws",
+        "body": "barding",
+        "feet": "shinprotection"
       },
       "abilityGraphEquip": {
-        "head": 21, "hands": 23, "body": 89, "feet": 90
+        "head": 21,
+        "hands": 23,
+        "body": 89,
+        "feet": 90
       },
       "metaForms": [
         {
           "form": 0,
           "nameID": "gm001_0_fordin",
-          "elements": ["earth"]
+          "elements": [
+            "earth"
+          ]
         },
         {
           "form": 1,
           "nameID": "gm001_1_stegofor",
-          "elements": ["earth", "forest"]
+          "elements": [
+            "earth",
+            "forest"
+          ]
         },
         {
           "form": 2,
           "nameID": "gm001_2_brachifor",
-          "elements": ["earth", "forest"]
+          "elements": [
+            "earth",
+            "forest"
+          ]
         }
-      ]
+      ],
+      "rank": "C"
     },
     {
       "id": 2,
-      "metamorphosisNodes": [91,92],
+      "metamorphosisNodes": [
+        91,
+        92
+      ],
       "abilities": [
-        {"abilityID": 2, "element": "none", "abilityPos": 0},
-        {"abilityID": 1, "element": "water", "abilityPos": 5},
-        {"abilityID": 5, "element": "water", "abilityPos": 60}
+        {
+          "abilityID": 2,
+          "element": "none",
+          "abilityPos": 0
+        },
+        {
+          "abilityID": 1,
+          "element": "water",
+          "abilityPos": 5
+        },
+        {
+          "abilityID": 5,
+          "element": "water",
+          "abilityPos": 60
+        }
       ],
       "basestats": {
-        "hp": 300, "mp": 50, "speed": 10, "pstr": 10, "pdef": 10, "mstr": 10, "mdef": 10
+        "hp": 300,
+        "mp": 50,
+        "speed": 10,
+        "pstr": 10,
+        "pdef": 10,
+        "mstr": 10,
+        "mdef": 10
       },
       "equipmentCompatibility": {
-        "head": "helmet", "hands": "claws", "body": "breastplate", "feet": "kneepads"
+        "head": "helmet",
+        "hands": "claws",
+        "body": "breastplate",
+        "feet": "kneepads"
       },
       "abilityGraphEquip": {
-        "head": 21, "hands": 23, "body": 89, "feet": 90
+        "head": 21,
+        "hands": 23,
+        "body": 89,
+        "feet": 90
       },
       "metaForms": [
         {
           "form": 0,
           "nameID": "gm002_0_kroki",
-          "elements": ["water"]
+          "elements": [
+            "water"
+          ]
         },
         {
           "form": 1,
           "nameID": "gm002_1_krokivip",
-          "elements": ["water", "lindworm"]
+          "elements": [
+            "water",
+            "lindworm"
+          ]
         },
         {
           "form": 2,
           "nameID": "gm002_2_leviadile",
-          "elements": ["water", "lindworm"]
+          "elements": [
+            "water",
+            "lindworm"
+          ]
         }
-      ]
+      ],
+      "rank": "B"
     },
     {
       "id": 3,
-      "metamorphosisNodes": [91,92],
+      "metamorphosisNodes": [
+        91,
+        92
+      ],
       "abilities": [
-        {"abilityID": 2, "element": "none", "abilityPos": 0},
-        {"abilityID": 1, "element": "fire", "abilityPos": 5},
-        {"abilityID": 5, "element": "fire", "abilityPos": 70},
-        {"abilityID": 10, "element": "none", "abilityPos": 30}
+        {
+          "abilityID": 2,
+          "element": "none",
+          "abilityPos": 0
+        },
+        {
+          "abilityID": 1,
+          "element": "fire",
+          "abilityPos": 5
+        },
+        {
+          "abilityID": 5,
+          "element": "fire",
+          "abilityPos": 70
+        },
+        {
+          "abilityID": 10,
+          "element": "none",
+          "abilityPos": 30
+        }
       ],
       "basestats": {
-        "hp": 300, "mp": 50, "speed": 10, "pstr": 10, "pdef": 10, "mstr": 10, "mdef": 10
+        "hp": 300,
+        "mp": 50,
+        "speed": 10,
+        "pstr": 10,
+        "pdef": 10,
+        "mstr": 10,
+        "mdef": 10
       },
       "equipmentCompatibility": {
-        "head": "mask", "hands": "claws", "body": "barding", "feet": "shinprotection"
+        "head": "mask",
+        "hands": "claws",
+        "body": "barding",
+        "feet": "shinprotection"
       },
       "abilityGraphEquip": {
-        "head": 54, "hands": 19, "body": 17, "feet": 53
+        "head": 54,
+        "hands": 19,
+        "body": 17,
+        "feet": 53
       },
       "metaForms": [
         {
           "form": 0,
           "nameID": "gm003_0_devidin",
-          "elements": ["fire"]
+          "elements": [
+            "fire"
+          ]
         },
         {
           "form": 1,
           "nameID": "gm003_1_devidra",
-          "elements": ["fire", "lindworm"]
+          "elements": [
+            "fire",
+            "lindworm"
+          ]
         },
         {
           "form": 2,
           "nameID": "gm003_2_deviraptor",
-          "elements": ["fire", "lindworm"]
+          "elements": [
+            "fire",
+            "lindworm"
+          ]
         }
-      ]
+      ],
+      "rank": "B"
     },
     {
       "id": 4,
-      "metamorphosisNodes": [91,92],
+      "metamorphosisNodes": [
+        91,
+        92
+      ],
       "abilities": [
-        {"abilityID": 2, "element": "none", "abilityPos": 0}
+        {
+          "abilityID": 2,
+          "element": "none",
+          "abilityPos": 0
+        }
       ],
       "basestats": {
-        "hp": 300, "mp": 50, "speed": 10, "pstr": 10, "pdef": 10, "mstr": 10, "mdef": 10
+        "hp": 300,
+        "mp": 50,
+        "speed": 10,
+        "pstr": 10,
+        "pdef": 10,
+        "mstr": 10,
+        "mdef": 10
       },
       "equipmentCompatibility": {
-        "head": "mask", "hands": "claws", "body": "barding", "feet": "shinprotection"
+        "head": "mask",
+        "hands": "claws",
+        "body": "barding",
+        "feet": "shinprotection"
       },
       "abilityGraphEquip": {
-        "head": 54, "hands": 19, "body": 17, "feet": 53
+        "head": 54,
+        "hands": 19,
+        "body": 17,
+        "feet": 53
       },
       "metaForms": [
         {
           "form": 0,
           "nameID": "gm004_0_aerodin",
-          "elements": ["air"]
+          "elements": [
+            "air"
+          ]
         },
         {
           "form": 1,
           "nameID": "gm004_1_aerodeer",
-          "elements": ["air"]
+          "elements": [
+            "air"
+          ]
         },
         {
           "form": 2,
           "nameID": "gm004_2_aerostag",
-          "elements": ["air"]
+          "elements": [
+            "air"
+          ]
         }
-      ]
+      ],
+      "rank": "A"
     },
     {
       "id": 5,
       "metamorphosisNodes": [],
       "abilities": [
-        {"abilityID": 2, "element": "none", "abilityPos": 0}
+        {
+          "abilityID": 2,
+          "element": "none",
+          "abilityPos": 0
+        }
       ],
       "basestats": {
-        "hp": 300, "mp": 50, "speed": 10, "pstr": 10, "pdef": 10, "mstr": 10, "mdef": 10
+        "hp": 300,
+        "mp": 50,
+        "speed": 10,
+        "pstr": 10,
+        "pdef": 10,
+        "mstr": 10,
+        "mdef": 10
       },
       "equipmentCompatibility": {
-        "head": "mask", "hands": "claws", "body": "barding", "feet": "shinprotection"
+        "head": "mask",
+        "hands": "claws",
+        "body": "barding",
+        "feet": "shinprotection"
       },
       "abilityGraphEquip": {
-        "head": 54, "hands": 19, "body": 17, "feet": 53
+        "head": 54,
+        "hands": 19,
+        "body": 17,
+        "feet": 53
       },
       "metaForms": [
         {
           "form": 0,
           "nameID": "gm005_0_weastoat",
-          "elements": ["demon"]
+          "elements": [
+            "demon"
+          ]
         }
-      ]
+      ],
+      "rank": "C"
     },
     {
       "id": 6,
-      "metamorphosisNodes": [91,92],
+      "metamorphosisNodes": [
+        91,
+        92
+      ],
       "abilities": [
-        {"abilityID": 2, "element": "none", "abilityPos": 0}
+        {
+          "abilityID": 2,
+          "element": "none",
+          "abilityPos": 0
+        }
       ],
       "basestats": {
-        "hp": 300, "mp": 50, "speed": 10, "pstr": 10, "pdef": 10, "mstr": 10, "mdef": 10
+        "hp": 300,
+        "mp": 50,
+        "speed": 10,
+        "pstr": 10,
+        "pdef": 10,
+        "mstr": 10,
+        "mdef": 10
       },
       "equipmentCompatibility": {
-        "head": "mask", "hands": "claws", "body": "barding", "feet": "shinprotection"
+        "head": "mask",
+        "hands": "claws",
+        "body": "barding",
+        "feet": "shinprotection"
       },
-      "abilityGraphEquip": {"head": 54, "hands": 19, "body": 17, "feet": 53},
+      "abilityGraphEquip": {
+        "head": 54,
+        "hands": 19,
+        "body": 17,
+        "feet": 53
+      },
       "metaForms": [
-        {"form": 0, "nameID": "gm006_0_mooty",    "elements": ["demon"]},
-        {"form": 1, "nameID": "gm006_1_camoon",   "elements": ["demon"]},
-        {"form": 2, "nameID": "gm006_2_moopard",  "elements": ["demon"]}
-      ]
+        {
+          "form": 0,
+          "nameID": "gm006_0_mooty",
+          "elements": [
+            "demon"
+          ]
+        },
+        {
+          "form": 1,
+          "nameID": "gm006_1_camoon",
+          "elements": [
+            "demon"
+          ]
+        },
+        {
+          "form": 2,
+          "nameID": "gm006_2_moopard",
+          "elements": [
+            "demon"
+          ]
+        }
+      ],
+      "rank": "A"
     },
     {
       "id": 7,
-      "metamorphosisNodes": [91,92],
+      "metamorphosisNodes": [
+        91,
+        92
+      ],
       "abilities": [
-        {"abilityID": 2, "element": "none", "abilityPos": 0}
+        {
+          "abilityID": 2,
+          "element": "none",
+          "abilityPos": 0
+        }
       ],
       "basestats": {
-        "hp": 300, "mp": 50, "speed": 10, "pstr": 10, "pdef": 10, "mstr": 10, "mdef": 10
+        "hp": 300,
+        "mp": 50,
+        "speed": 10,
+        "pstr": 10,
+        "pdef": 10,
+        "mstr": 10,
+        "mdef": 10
       },
       "equipmentCompatibility": {
-        "head": "mask", "hands": "claws", "body": "barding", "feet": "shinprotection"
+        "head": "mask",
+        "hands": "claws",
+        "body": "barding",
+        "feet": "shinprotection"
       },
-      "abilityGraphEquip": {"head": 54, "hands": 19, "body": 17, "feet": 53},
+      "abilityGraphEquip": {
+        "head": 54,
+        "hands": 19,
+        "body": 17,
+        "feet": 53
+      },
       "metaForms": [
-        {"form": 0, "nameID": "gm007_0_wuppy",  "elements": ["demon"]},
-        {"form": 1, "nameID": "gm007_1_earog",  "elements": ["demon"]},
-        {"form": 2, "nameID": "gm007_2_deemog", "elements": ["demon"]}
-      ]
+        {
+          "form": 0,
+          "nameID": "gm007_0_wuppy",
+          "elements": [
+            "demon"
+          ]
+        },
+        {
+          "form": 1,
+          "nameID": "gm007_1_earog",
+          "elements": [
+            "demon"
+          ]
+        },
+        {
+          "form": 2,
+          "nameID": "gm007_2_deemog",
+          "elements": [
+            "demon"
+          ]
+        }
+      ],
+      "rank": "B"
     },
     {
       "id": 8,
-      "metamorphosisNodes": [91],
+      "metamorphosisNodes": [
+        91
+      ],
       "abilities": [
-        {"abilityID": 2, "element": "none", "abilityPos": 0}
+        {
+          "abilityID": 2,
+          "element": "none",
+          "abilityPos": 0
+        }
       ],
       "basestats": {
-        "hp": 300, "mp": 50, "speed": 10, "pstr": 10, "pdef": 10, "mstr": 10, "mdef": 10
+        "hp": 300,
+        "mp": 50,
+        "speed": 10,
+        "pstr": 10,
+        "pdef": 10,
+        "mstr": 10,
+        "mdef": 10
       },
       "equipmentCompatibility": {
-        "head": "mask", "hands": "claws", "body": "barding", "feet": "shinprotection"
+        "head": "mask",
+        "hands": "claws",
+        "body": "barding",
+        "feet": "shinprotection"
       },
-      "abilityGraphEquip": {"head": 54, "hands": 19, "body": 17, "feet": 53},
+      "abilityGraphEquip": {
+        "head": 54,
+        "hands": 19,
+        "body": 17,
+        "feet": 53
+      },
       "metaForms": [
-        {"form": 0, "nameID": "gm008_0_dradder",  "elements": ["forest"]},
-        {"form": 1, "nameID": "gm008_1_driper",   "elements": ["forest"]}
-      ]
+        {
+          "form": 0,
+          "nameID": "gm008_0_dradder",
+          "elements": [
+            "forest"
+          ]
+        },
+        {
+          "form": 1,
+          "nameID": "gm008_1_driper",
+          "elements": [
+            "forest"
+          ]
+        }
+      ],
+      "rank": "A"
     },
     {
       "id": 9,
-      "metamorphosisNodes": [91],
+      "metamorphosisNodes": [
+        91
+      ],
       "abilities": [
-        {"abilityID": 2, "element": "none", "abilityPos": 0}
+        {
+          "abilityID": 2,
+          "element": "none",
+          "abilityPos": 0
+        }
       ],
       "basestats": {
-        "hp": 300, "mp": 50, "speed": 10, "pstr": 10, "pdef": 10, "mstr": 10, "mdef": 10
+        "hp": 300,
+        "mp": 50,
+        "speed": 10,
+        "pstr": 10,
+        "pdef": 10,
+        "mstr": 10,
+        "mdef": 10
       },
       "equipmentCompatibility": {
-        "head": "mask", "hands": "claws", "body": "barding", "feet": "shinprotection"
+        "head": "mask",
+        "hands": "claws",
+        "body": "barding",
+        "feet": "shinprotection"
       },
-      "abilityGraphEquip": {"head": 54, "hands": 19, "body": 17, "feet": 53},
+      "abilityGraphEquip": {
+        "head": 54,
+        "hands": 19,
+        "body": 17,
+        "feet": 53
+      },
       "metaForms": [
-        {"form": 0, "nameID": "gm009_0_spreye",     "elements": ["demon"]},
-        {"form": 1, "nameID": "gm009_1_buttereye",  "elements": ["demon"]}
-      ]
+        {
+          "form": 0,
+          "nameID": "gm009_0_spreye",
+          "elements": [
+            "demon"
+          ]
+        },
+        {
+          "form": 1,
+          "nameID": "gm009_1_buttereye",
+          "elements": [
+            "demon"
+          ]
+        }
+      ],
+      "rank": "B"
     },
     {
       "id": 10,
-      "metamorphosisNodes": [91],
+      "metamorphosisNodes": [
+        91
+      ],
       "abilities": [
-        {"abilityID": 2, "element": "none", "abilityPos": 0}
+        {
+          "abilityID": 2,
+          "element": "none",
+          "abilityPos": 0
+        }
       ],
       "basestats": {
-        "hp": 300, "mp": 50, "speed": 10, "pstr": 10, "pdef": 10, "mstr": 10, "mdef": 10
+        "hp": 300,
+        "mp": 50,
+        "speed": 10,
+        "pstr": 10,
+        "pdef": 10,
+        "mstr": 10,
+        "mdef": 10
       },
       "equipmentCompatibility": {
-        "head": "mask", "hands": "claws", "body": "barding", "feet": "shinprotection"
+        "head": "mask",
+        "hands": "claws",
+        "body": "barding",
+        "feet": "shinprotection"
       },
-      "abilityGraphEquip": {"head": 54, "hands": 19, "body": 17, "feet": 53},
+      "abilityGraphEquip": {
+        "head": 54,
+        "hands": 19,
+        "body": 17,
+        "feet": 53
+      },
       "metaForms": [
-        {"form": 0, "nameID": "gm010_0_duggot", "elements": ["arthropoda"]},
-        {"form": 1, "nameID": "gm010_1_breem",  "elements": ["arthropoda"]}
-      ]
+        {
+          "form": 0,
+          "nameID": "gm010_0_duggot",
+          "elements": [
+            "arthropoda"
+          ]
+        },
+        {
+          "form": 1,
+          "nameID": "gm010_1_breem",
+          "elements": [
+            "arthropoda"
+          ]
+        }
+      ],
+      "rank": "C"
     },
     {
       "id": 11,
-      "metamorphosisNodes": [91],
+      "metamorphosisNodes": [
+        91
+      ],
       "abilities": [
-        {"abilityID": 2, "element": "none", "abilityPos": 0}
+        {
+          "abilityID": 2,
+          "element": "none",
+          "abilityPos": 0
+        }
       ],
       "basestats": {
-        "hp": 300, "mp": 50, "speed": 10, "pstr": 10, "pdef": 10, "mstr": 10, "mdef": 10
+        "hp": 300,
+        "mp": 50,
+        "speed": 10,
+        "pstr": 10,
+        "pdef": 10,
+        "mstr": 10,
+        "mdef": 10
       },
       "equipmentCompatibility": {
-        "head": "mask", "hands": "claws", "body": "barding", "feet": "shinprotection"
+        "head": "mask",
+        "hands": "claws",
+        "body": "barding",
+        "feet": "shinprotection"
       },
-      "abilityGraphEquip": {"head": 54, "hands": 19, "body": 17, "feet": 53},
+      "abilityGraphEquip": {
+        "head": 54,
+        "hands": 19,
+        "body": 17,
+        "feet": 53
+      },
       "metaForms": [
-        {"form": 0, "nameID": "gm011_0_marvillar", "elements": ["arthropoda"]},
-        {"form": 1, "nameID": "gm011_1_marvantis", "elements": ["arthropoda"]}
-      ]
+        {
+          "form": 0,
+          "nameID": "gm011_0_marvillar",
+          "elements": [
+            "arthropoda"
+          ]
+        },
+        {
+          "form": 1,
+          "nameID": "gm011_1_marvantis",
+          "elements": [
+            "arthropoda"
+          ]
+        }
+      ],
+      "rank": "A"
     },
     {
       "id": 12,
-      "metamorphosisNodes": [91],
+      "metamorphosisNodes": [
+        91
+      ],
       "abilities": [
-        {"abilityID": 2, "element": "none", "abilityPos": 0}
+        {
+          "abilityID": 2,
+          "element": "none",
+          "abilityPos": 0
+        }
       ],
       "basestats": {
-        "hp": 300, "mp": 50, "speed": 10, "pstr": 10, "pdef": 10, "mstr": 10, "mdef": 10
+        "hp": 300,
+        "mp": 50,
+        "speed": 10,
+        "pstr": 10,
+        "pdef": 10,
+        "mstr": 10,
+        "mdef": 10
       },
       "equipmentCompatibility": {
-        "head": "mask", "hands": "claws", "body": "barding", "feet": "shinprotection"
+        "head": "mask",
+        "hands": "claws",
+        "body": "barding",
+        "feet": "shinprotection"
       },
-      "abilityGraphEquip": {"head": 54, "hands": 19, "body": 17, "feet": 53},
+      "abilityGraphEquip": {
+        "head": 54,
+        "hands": 19,
+        "body": 17,
+        "feet": 53
+      },
       "metaForms": [
-        {"form": 0, "nameID": "gm012_0_palmpot", "elements": ["forest"]},
-        {"form": 1, "nameID": "gm012_1_bonsot",  "elements": ["forest"]}
-      ]
+        {
+          "form": 0,
+          "nameID": "gm012_0_palmpot",
+          "elements": [
+            "forest"
+          ]
+        },
+        {
+          "form": 1,
+          "nameID": "gm012_1_bonsot",
+          "elements": [
+            "forest"
+          ]
+        }
+      ],
+      "rank": "B"
     },
     {
       "id": 13,
-      "metamorphosisNodes": [91],
+      "metamorphosisNodes": [
+        91
+      ],
       "abilities": [
-        {"abilityID": 2, "element": "none", "abilityPos": 0}
+        {
+          "abilityID": 2,
+          "element": "none",
+          "abilityPos": 0
+        }
       ],
       "basestats": {
-        "hp": 300, "mp": 50, "speed": 10, "pstr": 10, "pdef": 10, "mstr": 10, "mdef": 10
+        "hp": 300,
+        "mp": 50,
+        "speed": 10,
+        "pstr": 10,
+        "pdef": 10,
+        "mstr": 10,
+        "mdef": 10
       },
       "equipmentCompatibility": {
-        "head": "mask", "hands": "claws", "body": "barding", "feet": "shinprotection"
+        "head": "mask",
+        "hands": "claws",
+        "body": "barding",
+        "feet": "shinprotection"
       },
-      "abilityGraphEquip": {"head": 54, "hands": 19, "body": 17, "feet": 53},
+      "abilityGraphEquip": {
+        "head": 54,
+        "hands": 19,
+        "body": 17,
+        "feet": 53
+      },
       "metaForms": [
-        {"form": 0, "nameID": "gm013_0_erimat",   "elements": ["mountain"]},
-        {"form": 1, "nameID": "gm013_1_erichief", "elements": ["mountain"]}
-      ]
+        {
+          "form": 0,
+          "nameID": "gm013_0_erimat",
+          "elements": [
+            "mountain"
+          ]
+        },
+        {
+          "form": 1,
+          "nameID": "gm013_1_erichief",
+          "elements": [
+            "mountain"
+          ]
+        }
+      ],
+      "rank": "SS"
     },
     {
       "id": 14,
-      "metamorphosisNodes": [91],
+      "metamorphosisNodes": [
+        91
+      ],
       "abilities": [
-        {"abilityID": 2, "element": "none", "abilityPos": 0}
+        {
+          "abilityID": 2,
+          "element": "none",
+          "abilityPos": 0
+        }
       ],
       "basestats": {
-        "hp": 300, "mp": 50, "speed": 10, "pstr": 10, "pdef": 10, "mstr": 10, "mdef": 10
+        "hp": 300,
+        "mp": 50,
+        "speed": 10,
+        "pstr": 10,
+        "pdef": 10,
+        "mstr": 10,
+        "mdef": 10
       },
       "equipmentCompatibility": {
-        "head": "mask", "hands": "claws", "body": "barding", "feet": "shinprotection"
+        "head": "mask",
+        "hands": "claws",
+        "body": "barding",
+        "feet": "shinprotection"
       },
-      "abilityGraphEquip": {"head": 54, "hands": 19, "body": 17, "feet": 53},
+      "abilityGraphEquip": {
+        "head": 54,
+        "hands": 19,
+        "body": 17,
+        "feet": 53
+      },
       "metaForms": [
-        {"form": 0, "nameID": "gm014_0_eggatch", "elements": ["air"]},
-        {"form": 1, "nameID": "gm014_1_owlock",  "elements": ["air"]}
-      ]
+        {
+          "form": 0,
+          "nameID": "gm014_0_eggatch",
+          "elements": [
+            "air"
+          ]
+        },
+        {
+          "form": 1,
+          "nameID": "gm014_1_owlock",
+          "elements": [
+            "air"
+          ]
+        }
+      ],
+      "rank": "S"
     }
   ]
 }
