@@ -10,7 +10,6 @@ import com.badlogic.gdx.utils.ArrayMap
 import com.badlogic.gdx.utils.viewport.FitViewport
 
 import de.limbusdev.guardianmonsters.guardians.items.Inventory
-import de.limbusdev.guardianmonsters.fwmengine.managers.SaveGameManager
 import de.limbusdev.guardianmonsters.guardians.monsters.Team
 import de.limbusdev.guardianmonsters.inventory.ui.widgets.items.KeyItemsSubMenu
 import de.limbusdev.guardianmonsters.services.Services
@@ -32,7 +31,6 @@ class InventoryScreen(team: Team, inventory: Inventory) : Screen, MainToolBar.Ca
     private val stage: Stage
     private val skin : Skin = Services.UI().inventorySkin
     private val views: ArrayMap<String, AInventorySubMenu> = ArrayMap()
-    private var autoSaveTimer = 0f
 
 
     // --------------------------------------------------------------------------------------------- CONSTRUCTORS
@@ -79,11 +77,6 @@ class InventoryScreen(team: Team, inventory: Inventory) : Screen, MainToolBar.Ca
 
     override fun render(delta: Float)
     {
-        autoSaveTimer += delta
-        if (autoSaveTimer >= 8f) {
-            SaveGameManager.saveActiveGame()
-            autoSaveTimer = 0f
-        }
         Gdx.gl.glClearColor(.1f, .1f, .1f, 1f)
         Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA)
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
@@ -99,7 +92,7 @@ class InventoryScreen(team: Team, inventory: Inventory) : Screen, MainToolBar.Ca
 
     override fun pause()
     {
-        SaveGameManager.saveActiveGame()
+        // TODO
     }
 
     override fun resume()
@@ -109,12 +102,11 @@ class InventoryScreen(team: Team, inventory: Inventory) : Screen, MainToolBar.Ca
 
     override fun hide()
     {
-        SaveGameManager.saveActiveGame()
+        // TODO
     }
 
     override fun dispose()
     {
-        SaveGameManager.saveActiveGame()
         stage.dispose()
     }
 
