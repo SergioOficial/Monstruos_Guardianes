@@ -138,41 +138,45 @@ class MainMenuScreen : Screen
         tableButtons.row()
         tableButtons.add(buttonCredits).size(112f, 32f).spaceBottom(2f)
 
-        val buttonGuide = TextButton("CÓMO JUGAR", skin, "button-96x32")
-        buttonGuide.replaceOnButtonClick {
-            val guideText = Label(
-                "¡Bienvenido a Monstruos Guardianes!\n\n" +
-                "MOVIMIENTO\nUsa la cruceta de la izquierda para caminar.\n\n" +
-                "BOTONES\nA: hablar, examinar y avanzar los diálogos.\n" +
-                "B: cerrar el diálogo.\n" +
-                "C: abrir el equipo y el inventario.\n\n" +
-                "AVENTURA\nHabla con los personajes, lee los letreros y busca pistas. " +
-                "Pisa interruptores y empuja cajas para abrir caminos. " +
-                "Forma tu equipo de Guardianes y aprovecha sus habilidades en combate.\n\n" +
-                "PARTIDA\nUsa GUARDAR en el menú y CONTINUAR para recuperar tu progreso.",
-                skin
-            )
-            guideText.setWrap(true)
+        val guidePanel = Table()
+        guidePanel.background = skin.getDrawable("black")
+        guidePanel.pad(8f)
+        guidePanel.defaults().pad(4f)
+        guidePanel.setSize(Constant.WIDTHf - 24f, Constant.HEIGHTf - 24f)
+        guidePanel.setPosition(Constant.WIDTHf / 2f, Constant.HEIGHTf / 2f, Align.center)
 
-            val guideScroll = ScrollPane(guideText, skin)
-            guideScroll.setFadeScrollBars(false)
-            guideScroll.setScrollingDisabled(true, false)
+        val guideTitle = Label("GUÍA DE MONSTRUOS GUARDIANES", skin, "default-white")
+        guideTitle.setAlignment(Align.center)
+        guidePanel.add(guideTitle).expandX().fillX().padBottom(6f)
+        guidePanel.row()
 
-            val guideDialog = Dialog("GUÍA DE MONSTRUOS GUARDIANES", skin)
-            guideDialog.getContentTable().add(guideScroll).width(350f).height(130f).pad(8f)
-            val htmlGuideButton = TextButton("ABRIR GUÍA HTML", skin)
-            htmlGuideButton.addListener(object : com.badlogic.gdx.scenes.scene2d.utils.ClickListener() {
-                override fun clicked(event: com.badlogic.gdx.scenes.scene2d.InputEvent?, x: Float, y: Float) {
-                    Gdx.net.openURI("https://htmlpreview.github.io/?https://raw.githubusercontent.com/SergioOficial/Monstruos_Guardianes/main/docs/tutorial.html")
-                }
-            })
-            guideDialog.getContentTable().row()
-            guideDialog.getContentTable().add(htmlGuideButton).width(180f).height(30f).padBottom(6f)
-            guideDialog.button("¡ENTENDIDO!")
-            guideDialog.setSize(380f, 250f)
-            guideDialog.setPosition(Constant.WIDTHf / 2f, Constant.HEIGHTf / 2f, Align.center)
-            guideDialog.show(stage)
+        val guideText = Label(
+            "MOVIMIENTO\nUsa la cruceta para caminar.\n\n" +
+            "BOTONES\nA: hablar, examinar y avanzar diálogos.  B: cerrar diálogos.  C: abrir equipo e inventario.\n\n" +
+            "AVENTURA\nHabla con los habitantes, lee letreros, busca pistas, pisa interruptores y empuja cajas.\n\n" +
+            "TU PRIMER GUARDIÁN\nHabla con tus padres y vuelve con el tío Fir. Él te entregará a Fordin antes de la ceremonia en la Catedral.\n\n" +
+            "PARTIDA\nUsa GUARDAR en el menú y CONTINUAR desde el menú principal.",
+            skin,
+            "default-white"
+        )
+        guideText.setWrap(true)
+        guidePanel.add(guideText).width(Constant.WIDTHf - 52f).height(Constant.HEIGHTf - 112f).expand().fill().padBottom(6f)
+        guidePanel.row()
+
+        val guideButtons = Table()
+        val htmlGuideButton = TextButton("ABRIR GUÍA HTML", skin, "button-96x32")
+        htmlGuideButton.replaceOnButtonClick {
+            Gdx.net.openURI("https://htmlpreview.github.io/?https://raw.githubusercontent.com/SergioOficial/Monstruos_Guardianes/main/docs/tutorial.html")
         }
+        val closeGuideButton = TextButton("CERRAR", skin, "button-96x32")
+        closeGuideButton.replaceOnButtonClick { guidePanel.isVisible = false }
+        guideButtons.add(htmlGuideButton).width(170f).height(32f).padRight(8f)
+        guideButtons.add(closeGuideButton).width(112f).height(32f)
+        guidePanel.add(guideButtons).center()
+        guidePanel.isVisible = false
+
+        val buttonGuide = TextButton("CÓMO JUGAR", skin, "button-96x32")
+        buttonGuide.replaceOnButtonClick { guidePanel.isVisible = true }
         tableButtons.add(buttonGuide).size(112f, 32f).spaceBottom(2f)
         tableButtons.row()
         val buttonLan = TextButton("COMBATE LAN", skin, "button-96x32")
@@ -192,6 +196,7 @@ class MainMenuScreen : Screen
         startMenu.addActor(tableButtons)
         startMenu.isVisible = false
         stage.addActor(startMenu)
+        stage.addActor(guidePanel)
     }
 
     fun setUpIntro(skin: Skin)
