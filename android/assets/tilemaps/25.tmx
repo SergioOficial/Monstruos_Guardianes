@@ -962,6 +962,17 @@ path: SSTOP</property>
     <property name="WarpStartComponent" value="targetMapID: 251, warpTargetID: 1"/>
    </properties>
   </object>
+  <object id="500" name="warpTarget" x="160" y="160" width="16" height="16">
+   <properties>
+    <property name="WarpTargetComponent" value="warpTargetID: 253"/>
+   </properties>
+  </object>
+  <object id="501" name="warpStart" x="160" y="144" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value="isTrigger: true"/>
+    <property name="WarpStartComponent" value="targetMapID: 253, warpTargetID: 1"/>
+   </properties>
+  </object>
  </objectgroup>
  <objectgroup id="13" name="descriptions0">
   <object id="53" name="sign" type="objectDescription" x="112" y="176" width="16" height="16">
