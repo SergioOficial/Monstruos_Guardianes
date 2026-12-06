@@ -14,6 +14,7 @@ import com.badlogic.gdx.utils.viewport.FitViewport
 import de.limbusdev.guardianmonsters.Constant
 import de.limbusdev.guardianmonsters.services.Services
 import de.limbusdev.guardianmonsters.fwmengine.managers.SaveGameManager
+import de.limbusdev.guardianmonsters.guardians.monsters.Team
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.io.PrintWriter
@@ -70,8 +71,10 @@ class LanBattleScreen(private val slot: Int = SaveGameManager.activeSlot()) : Sc
         SaveGameManager.selectSlot(slot)
         val profile = SaveGameManager.getProfile(slot)
         myName = profile.playerName
+        // Team is a domain model, not a LibGDX ArrayMap. Use a valid empty team
+        // when a damaged save cannot be read so LAN setup remains open.
         val savedTeam = runCatching { SaveGameManager.getCurrentGameState().team }
-            .getOrElse { com.badlogic.gdx.utils.ArrayMap() }
+            .getOrElse { Team(7, 1, 1) }
         guardianCount = savedTeam.size
         val levels = savedTeam.values().mapNotNull { monster ->
             runCatching { monster.stats.level }.getOrNull()
@@ -217,7 +220,6 @@ class LanBattleScreen(private val slot: Int = SaveGameManager.activeSlot()) : Sc
                             } else {
                                 myHp = clientHp
                                 enemyHp = hostHp
-                                // turn conserva el turno del anfitrión: 1 = host, 2 = cliente.
                                 turn = hostTurn
                             }
                             gameStarted = true
