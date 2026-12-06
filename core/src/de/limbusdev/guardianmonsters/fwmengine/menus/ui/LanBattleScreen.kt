@@ -70,9 +70,12 @@ class LanBattleScreen(private val slot: Int = SaveGameManager.activeSlot()) : Sc
         SaveGameManager.selectSlot(slot)
         val profile = SaveGameManager.getProfile(slot)
         myName = profile.playerName
-        val savedTeam = SaveGameManager.getCurrentGameState().team
+        val savedTeam = runCatching { SaveGameManager.getCurrentGameState().team }
+            .getOrElse { com.badlogic.gdx.utils.ArrayMap() }
         guardianCount = savedTeam.size
-        val levels = savedTeam.values().map { it.stats.level }
+        val levels = savedTeam.values().mapNotNull { monster ->
+            runCatching { monster.stats.level }.getOrNull()
+        }
         myHp = (100 + guardianCount * 20 + levels.sum() * 5).coerceAtMost(500)
         myAttackPower = (15 + guardianCount * 3 + (levels.maxOrNull() ?: 0) * 2).coerceAtMost(60)
         enemyHp = 100
