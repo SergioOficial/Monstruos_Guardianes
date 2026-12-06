@@ -10,6 +10,8 @@ import com.badlogic.gdx.scenes.scene2d.actions.Actions.show as showActor
 import com.badlogic.gdx.scenes.scene2d.actions.Actions.hide as hideActor
 import com.badlogic.gdx.scenes.scene2d.actions.Actions.run as runThis
 import com.badlogic.gdx.scenes.scene2d.ui.Image
+import com.badlogic.gdx.scenes.scene2d.ui.Label
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane
 import com.badlogic.gdx.scenes.scene2d.ui.Dialog
 import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.scenes.scene2d.ui.Table
@@ -137,20 +139,30 @@ class MainMenuScreen : Screen
 
         val buttonGuide = TextButton("CÓMO JUGAR", skin, "button-96x32")
         buttonGuide.replaceOnButtonClick {
-            Dialog("GUÍA DE MONSTRUOS GUARDIANES", skin)
-                .text(
-                    "¡Bienvenido a Monstruos Guardianes!\n\n" +
-                    "MOVIMIENTO\nUsa la cruceta de la izquierda para caminar por el mundo.\n\n" +
-                    "BOTONES DE ACCIÓN\nA: hablar, examinar objetos y avanzar los diálogos.\n" +
-                    "B: cerrar un diálogo.\n" +
-                    "C: abrir directamente tu equipo y el inventario.\n\n" +
-                    "AVENTURA\nHabla con los personajes, lee los letreros y busca pistas.\n" +
-                    "Pisa los interruptores y empuja las cajas cuando sea necesario.\n" +
-                    "Forma tu equipo de Guardianes y utiliza sus habilidades en combate.\n\n" +
-                    "PROGRESO\nUsa GUARDAR en el menú y CONTINUAR para recuperar tu partida."
-                )
-                .button("¡ENTENDIDO!")
-                .show(stage)
+            val guideText = Label(
+                "¡Bienvenido a Monstruos Guardianes!\\n\\n" +
+                "MOVIMIENTO\\nUsa la cruceta de la izquierda para caminar.\\n\\n" +
+                "BOTONES\\nA: hablar, examinar y avanzar los diálogos.\\n" +
+                "B: cerrar el diálogo.\\n" +
+                "C: abrir el equipo y el inventario.\\n\\n" +
+                "AVENTURA\\nHabla con los personajes, lee los letreros y busca pistas. " +
+                "Pisa interruptores y empuja cajas para abrir caminos. " +
+                "Forma tu equipo de Guardianes y aprovecha sus habilidades en combate.\\n\\n" +
+                "PARTIDA\\nUsa GUARDAR en el menú y CONTINUAR para recuperar tu progreso.",
+                skin
+            )
+            guideText.setWrap(true)
+
+            val guideScroll = ScrollPane(guideText, skin)
+            guideScroll.setFadeScrollBars(false)
+            guideScroll.setScrollingDisabled(true, false)
+
+            val guideDialog = Dialog("GUÍA DE MONSTRUOS GUARDIANES", skin)
+            guideDialog.getContentTable().add(guideScroll).width(360f).height(148f).pad(8f)
+            guideDialog.button("¡ENTENDIDO!")
+            guideDialog.setSize(390f, 218f)
+            guideDialog.setPosition(Constant.WIDTHf / 2f, Constant.HEIGHTf / 2f, Align.center)
+            guideDialog.show(stage)
         }
         tableButtons.add(buttonGuide).size(112f, 32f).spaceBottom(2f)
 
