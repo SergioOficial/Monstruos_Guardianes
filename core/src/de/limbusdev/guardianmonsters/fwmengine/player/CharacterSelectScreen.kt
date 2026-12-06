@@ -142,6 +142,9 @@ class CharacterSelectScreen(private val lanMode: Boolean) : Screen {
         profile.playerName = nameField.text
         profile.normalized()
         SaveGameManager.saveProfile(profile, selectedSlot)
+        if (!SaveGameManager.hasSlotSave(selectedSlot)) {
+            SaveGameManager.newSaveGame(selectedSlot)
+        }
         detail.setText("PERSONAJE GUARDADO: ${profile.playerName}")
         chooseSlot(selectedSlot)
     }
