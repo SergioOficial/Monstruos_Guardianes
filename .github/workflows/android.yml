@@ -26,6 +26,7 @@ on:
       - 'ui/**'
       - 'utils/**'
       - 'gradle/**'
+      - 'scripts/**'
       - 'gradlew'
       - 'gradlew.bat'
       - 'build.gradle'
@@ -52,6 +53,9 @@ jobs:
         with:
           fetch-depth: 0
           lfs: true
+
+      - name: Comprobar conexiones entre mapas y zonas
+        run: python3 scripts/validate_map_warps.py
 
       - name: Preparar Java 11 para Gradle
         uses: actions/setup-java@v4
