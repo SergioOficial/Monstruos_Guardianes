@@ -311,10 +311,19 @@ class HUD
     {
         if (heroTeam.size == 0)
         {
-            val dialog = Dialog("EQUIPO", Services.UI().defaultSkin)
-            dialog.text("Todavía no tienes un Guardián. Habla con tus padres y regresa con el tío Fir para recibir a Fordin.")
-            dialog.button("ENTENDIDO")
-            dialog.show(stage)
+            // Reuse the in-game conversation panel; the default skin has no Window/Dialog style.
+            mainMenuButton.isVisible = false
+            menuButtons.isVisible = false
+            cButton.isVisible = false
+            dPad.isVisible = false
+            conversationWidget.setContent(
+                "Todavía no tienes un Guardián. Habla con tus padres y regresa con el tío Fir para recibir a Fordin.",
+                "EQUIPO"
+            )
+            conversationWidget.isVisible = true
+            conversationWidget.addAction(moveTo(0f, 0f, .5f, Interpolation.exp10Out))
+            currentlyShownHUDWidget = HUDWidgets.CONVERSATION
+            heroInput.talking = true
             return
         }
         Services.ScreenManager().pushScreen(InventoryScreen(heroTeam, heroInventory))
