@@ -22,6 +22,7 @@ import com.badlogic.gdx.utils.viewport.FitViewport
 import de.limbusdev.guardianmonsters.Constant
 import de.limbusdev.guardianmonsters.assets.paths.AssetPath
 import de.limbusdev.guardianmonsters.fwmengine.managers.SaveGameManager
+import de.limbusdev.guardianmonsters.fwmengine.player.CharacterSelectScreen
 import de.limbusdev.guardianmonsters.fwmengine.world.ui.WorldScreen
 import de.limbusdev.guardianmonsters.scene2d.*
 import de.limbusdev.guardianmonsters.services.Services
@@ -101,19 +102,13 @@ class MainMenuScreen : Screen
         var label = i18n.get("main_menu_start_new")
         val buttonStart = TextButton(label, skin, "button-96x32")
         buttonStart.replaceOnButtonClick {
-            stage.addAction(fadeOut(1f) then runThis {
-                SaveGameManager.newSaveGame()
-                Services.ScreenManager().pushScreen(WorldScreen(25, 1, false))
-            })
+            Services.ScreenManager().pushScreen(CharacterSelectScreen(false))
         }
 
         label = i18n.get("main_menu_load_saved")
         val buttonContinue = TextButton(label, skin, "button-96x32")
         buttonContinue.replaceOnButtonClick {
-            stage.addAction(fadeOut(1f) then runThis {
-                val state = SaveGameManager.loadSaveGame()
-                Services.ScreenManager().pushScreen(WorldScreen(state.map, 1, true))
-            })
+            Services.ScreenManager().pushScreen(CharacterSelectScreen(false))
         }
 
         credits = CreditsScreenWidget(skin)
@@ -181,7 +176,7 @@ class MainMenuScreen : Screen
         tableButtons.row()
         val buttonLan = TextButton("COMBATE LAN", skin, "button-96x32")
         buttonLan.replaceOnButtonClick {
-            Services.ScreenManager().pushScreen(LanBattleScreen())
+            Services.ScreenManager().pushScreen(CharacterSelectScreen(true))
         }
         tableButtons.add(buttonLan).size(112f, 32f).spaceBottom(2f)
         tableButtons.row()
