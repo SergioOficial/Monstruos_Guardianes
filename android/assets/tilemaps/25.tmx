@@ -964,7 +964,7 @@ path: SSTOP</property>
   </object>
   <object id="500" name="warpTarget" x="160" y="160" width="16" height="16">
    <properties>
-    <property name="WarpTargetComponent" value="warpTargetID: 253"/>
+    <property name="WarpTargetComponent" value="warpTargetID: 5"/>
    </properties>
   </object>
   <object id="501" name="warpStart" x="160" y="144" width="16" height="16">
