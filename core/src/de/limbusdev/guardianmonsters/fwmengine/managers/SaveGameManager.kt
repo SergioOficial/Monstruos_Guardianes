@@ -8,7 +8,6 @@ import com.esotericsoftware.kryo.io.Input
 import com.esotericsoftware.kryo.io.Output
 import de.limbusdev.guardianmonsters.Constant
 import de.limbusdev.guardianmonsters.CoreSL
-import de.limbusdev.guardianmonsters.fwmengine.player.PlayerAppearance
 import de.limbusdev.guardianmonsters.fwmengine.world.ecs.GameArea
 import de.limbusdev.guardianmonsters.fwmengine.world.ecs.components.*
 import de.limbusdev.guardianmonsters.guardians.GuardiansServiceLocator
@@ -36,7 +35,7 @@ class SaveGameManager {
 
     companion object {
         private const val TAG = "SaveGameManager"
-        private const val SLOT_COUNT = 4
+        private const val SLOT_COUNT = 1
         private var gameState: GameState? = null
         private var activeSlot: Int = 0
         private var activeMapId: Int = Constant.startMap
@@ -74,31 +73,6 @@ class SaveGameManager {
         fun doesGameSaveExist() = hasSlotSave(activeSlot)
 
         fun hasAnySlotSave(): Boolean = (0 until SLOT_COUNT).any { hasSlotSave(it) }
-
-        fun getProfile(slot: Int = activeSlot): PlayerAppearance {
-            val p = prefs()
-            val prefix = "slot$slot."
-            return PlayerAppearance(
-                p.getString(prefix + "name", "Aventurero"),
-                p.getInteger(prefix + "hair", 0),
-                p.getInteger(prefix + "clothes", 0),
-                p.getInteger(prefix + "skin", 0)
-            ).normalized()
-        }
-
-        fun saveProfile(profile: PlayerAppearance, slot: Int = activeSlot) {
-            if (slot !in 0 until SLOT_COUNT) return
-            val normalized = profile.normalized()
-            val p = prefs()
-            val prefix = "slot$slot."
-            p.putString(prefix + "name", normalized.playerName)
-            p.putInteger(prefix + "hair", normalized.hairStyle)
-            p.putInteger(prefix + "clothes", normalized.clothesStyle)
-            p.putInteger(prefix + "skin", normalized.skinTone)
-            p.flush()
-        }
-
-        fun getActiveProfile(): PlayerAppearance = getProfile(activeSlot)
 
         fun setCheckpoint(id: Int, enabled: Boolean = true) {
             val p = prefs()
