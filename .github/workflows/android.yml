@@ -63,6 +63,12 @@ jobs:
           distribution: temurin
           java-version: '11'
 
+      - name: Restaurar clave de firma Android para conservar la identidad entre compilaciones
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: monstruos-guardianes-android-debug-signing-v1-${{ runner.os }}
+
       - name: Compilar APK con bibliotecas nativas
         run: |
           chmod +x gradlew
