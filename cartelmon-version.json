@@ -1,6 +1,6 @@
 {
-  "versionCode": 3,
-  "versionName": "0.3.0",
-  "message": "Cartel Mon 0.3.0: exploración libre de la Pradera del Meteorito, movimiento en cuatro direcciones y controles táctiles.",
+  "versionCode": 4,
+  "versionName": "0.4.0",
+  "message": "Cartel Mon 0.4.0: nuevo mapa Villa Meteoro y Laguna Esmeralda, personajes con diálogos y desafío de la primera Metal.",
   "downloadUrl": "https://github.com/SergioOficial/CartelMon/releases/latest/download/cartel-mon.apk"
 }
