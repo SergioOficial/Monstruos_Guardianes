@@ -22,7 +22,6 @@ import com.badlogic.gdx.utils.viewport.FitViewport
 import de.limbusdev.guardianmonsters.Constant
 import de.limbusdev.guardianmonsters.assets.paths.AssetPath
 import de.limbusdev.guardianmonsters.fwmengine.managers.SaveGameManager
-import de.limbusdev.guardianmonsters.fwmengine.player.CharacterSelectScreen
 import de.limbusdev.guardianmonsters.fwmengine.world.ui.WorldScreen
 import de.limbusdev.guardianmonsters.scene2d.*
 import de.limbusdev.guardianmonsters.services.Services
@@ -102,13 +101,17 @@ class MainMenuScreen : Screen
         var label = i18n.get("main_menu_start_new")
         val buttonStart = TextButton(label, skin, "button-96x32")
         buttonStart.replaceOnButtonClick {
-            Services.ScreenManager().pushScreen(CharacterSelectScreen(false))
+            SaveGameManager.selectSlot(0)
+            val state = SaveGameManager.newSaveGame(0)
+            Services.ScreenManager().pushScreen(WorldScreen(state.map, 1, false))
         }
 
         label = i18n.get("main_menu_load_saved")
         val buttonContinue = TextButton(label, skin, "button-96x32")
         buttonContinue.replaceOnButtonClick {
-            Services.ScreenManager().pushScreen(CharacterSelectScreen(false))
+            SaveGameManager.selectSlot(0)
+            val state = SaveGameManager.loadSaveGame()
+            Services.ScreenManager().pushScreen(WorldScreen(state.map, 1, true))
         }
 
         credits = CreditsScreenWidget(skin)
@@ -150,8 +153,7 @@ class MainMenuScreen : Screen
             "BOTONES\nA: hablar, examinar y avanzar diálogos.  B: cerrar diálogos.  C: abrir equipo e inventario.\n\n" +
             "AVENTURA\nHabla con los habitantes, lee letreros, busca pistas, pisa interruptores y empuja cajas.\n\n" +
             "TU PRIMER GUARDIÁN\nHabla con tus padres y vuelve con el tío Fir. Él te entregará a Fordin antes de la ceremonia en la Catedral.\n\n" +
-            "PERSONAJES\nPuedes crear hasta cuatro personajes. Cada casilla tiene su propia historia, apariencia y Guardianes.\n\n" +
-            "PARTIDA\nEl progreso se guarda automáticamente mientras juegas y al salir o pausar. No necesitas pulsar GUARDAR.",
+            "PARTIDA\nEl progreso de tu aventura se guarda automáticamente mientras juegas y al salir o pausar. No necesitas pulsar GUARDAR.",
             skin,
             "default-white"
         )
@@ -177,7 +179,8 @@ class MainMenuScreen : Screen
         tableButtons.row()
         val buttonLan = TextButton("COMBATE LAN", skin, "button-96x32")
         buttonLan.replaceOnButtonClick {
-            Services.ScreenManager().pushScreen(CharacterSelectScreen(true))
+            SaveGameManager.selectSlot(0)
+            Services.ScreenManager().pushScreen(LanBattleScreen(0))
         }
         tableButtons.add(buttonLan).size(112f, 32f).spaceBottom(2f)
         tableButtons.row()
