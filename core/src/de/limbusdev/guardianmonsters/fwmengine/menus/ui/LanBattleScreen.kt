@@ -69,8 +69,7 @@ class LanBattleScreen(private val slot: Int = SaveGameManager.activeSlot()) : Sc
 
     init {
         SaveGameManager.selectSlot(slot)
-        val profile = SaveGameManager.getProfile(slot)
-        myName = profile.playerName
+        myName = "Jugador"
         // Team is a domain model, not a LibGDX ArrayMap. Use a valid empty team
         // when a damaged save cannot be read so LAN setup remains open.
         val savedTeam = runCatching { SaveGameManager.getCurrentGameState().team }
