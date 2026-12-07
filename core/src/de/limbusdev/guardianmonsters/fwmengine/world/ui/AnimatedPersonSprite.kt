@@ -4,10 +4,10 @@ import com.badlogic.gdx.graphics.g2d.*
 import com.badlogic.gdx.utils.ArrayMap
 import de.limbusdev.guardianmonsters.enums.SkyDirection
 import de.limbusdev.guardianmonsters.services.Services
+import de.limbusdev.utils.extensions.f
 
 /**
- * Animated pixel character used by the overworld. Player-made characters use a generated
- * 16x24 pixel sprite so hair, clothing and skin selections are visible in the story.
+ * Original animated pixel character sprites used by the overworld.
  */
 class AnimatedPersonSprite : Sprite
 {
