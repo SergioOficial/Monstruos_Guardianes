@@ -1,6 +1,6 @@
 {
-  "versionCode": 2,
-  "versionName": "0.2.0",
-  "message": "Cartel Mon 0.2.0: nueva presentación pixel art, mejoras de guardado y banda sonora integrada.",
+  "versionCode": 3,
+  "versionName": "0.3.0",
+  "message": "Cartel Mon 0.3.0: exploración libre de la Pradera del Meteorito, movimiento en cuatro direcciones y controles táctiles.",
   "downloadUrl": "https://github.com/SergioOficial/CartelMon/releases/latest/download/cartel-mon.apk"
 }
