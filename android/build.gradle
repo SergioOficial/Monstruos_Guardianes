@@ -8,8 +8,8 @@ android {
             aidl.srcDirs = ['src']
             renderscript.srcDirs = ['src']
             res.srcDirs = ['res']
-            assets.srcDirs = ['assets']
             jniLibs.srcDirs = ['libs']
+            assets.srcDirs = ['assets']
         }
     }
     packagingOptions {
@@ -19,8 +19,8 @@ android {
         applicationId "de.limbusdev.guardianmonsters"
         minSdkVersion 19
         targetSdkVersion 28
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.1"
     }
     buildTypes {
         release {
@@ -35,7 +35,7 @@ android {
 }
 // called every time gradle gets executed, takes the native dependencies of
 // the natives configuration, and extracts them to the proper libs/ folders
-// so they get packed with the APK.
+// so they get packed with the APK
 task copyAndroidNatives() {
     doFirst {
         file("libs/armeabi-v7a/").mkdirs();
