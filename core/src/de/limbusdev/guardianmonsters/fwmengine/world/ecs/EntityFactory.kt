@@ -34,7 +34,7 @@ class EntityFactory(private val area: GameArea)
         val hero = CoreSL.world.hero
 
         // Add Sprite
-        val spriteComponent = CharacterSpriteComponent(AnimatedPersonSprite(SaveGameManager.getActiveProfile()))
+        val spriteComponent = CharacterSpriteComponent(AnimatedPersonSprite(true, 0))
         hero.add(spriteComponent)
 
         // Input
